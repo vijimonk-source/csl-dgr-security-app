@@ -1,10 +1,10 @@
-
 name: Build CSL DGR APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
 
 jobs:
   build:
@@ -17,16 +17,72 @@ jobs:
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
           java-version: '17'
+          distribution: 'temurin'
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
+        uses: gradle/gradle-build-action@v3
+
+      - name: Generate CSL DGR App Icons
+        run: |
+          python3 -c '
+          import os, zlib, struct
+
+          def make_solid_png(w, h, r, g, b):
+              def chunk(tag, data):
+                  return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", zlib.crc32(tag + data) & 0xffffffff)
+              raw = b"".join(b"\x00" + bytes([r, g, b, 255]) * w for _ in range(h))
+              ihdr = struct.pack("!IIBBBBB", w, h, 8, 6, 0, 0, 0)
+              return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+
+          def build_icon_bytes(size):
+              try:
+                  from PIL import Image
+                  for fname in os.listdir("."):
+                      if fname.lower().endswith((".jpg", ".jpeg", ".png")) and "icon" not in fname.lower():
+                          im = Image.open(fname).convert("RGBA")
+                          w, h = im.size
+                          # Crop around the central CSL DGR circular emblem
+                          left = int(w * 0.02)
+                          top = int(h * 0.26)
+                          right = int(w * 0.98)
+                          bottom = int(h * 0.76)
+                          cropped = im.crop((left, top, right, bottom))
+                          cw, ch = cropped.size
+                          side = max(cw, ch)
+                          sq = Image.new("RGBA", (side, side), (5, 13, 28, 255))
+                          sq.paste(cropped, ((side - cw) // 2, (side - ch) // 2), cropped)
+                          out = sq.resize((size, size), Image.Resampling.LANCZOS).convert("RGB")
+                          import io
+                          buf = io.BytesIO()
+                          out.save(buf, format="PNG")
+                          return buf.getvalue()
+              except Exception:
+                  pass
+              return make_solid_png(size, size, 11, 33, 73)
+
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+          for folder, px in sizes.items():
+              png_bytes = build_icon_bytes(px)
+              target_dir = os.path.join("app", "src", "main", "res", folder)
+              os.makedirs(target_dir, exist_ok=True)
+              with open(os.path.join(target_dir, "ic_launcher.png"), "wb") as f:
+                  f.write(png_bytes)
+              with open(os.path.join(target_dir, "ic_launcher_round.png"), "wb") as f:
+                  f.write(png_bytes)
+          print("CSL DGR mipmap icons generated successfully.")
+          '
 
       - name: Build Debug APK
         run: gradle assembleDebug
 
-      - name: Upload APK artifact
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: CSL-DGR-SECURITY-APK
