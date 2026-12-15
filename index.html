@@ -193,8 +193,18 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 7px;
-    padding: 5px 4px;
+    padding: 6px 4px;
     text-align: center;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  }
+  .stat-box:hover {
+    border-color: var(--navy);
+    box-shadow: 0 2px 6px rgba(11,33,73,0.12);
+  }
+  .stat-box:active {
+    transform: scale(0.97);
+    background: #eff6ff;
   }
   .stat-val {
     display: block;
@@ -205,10 +215,19 @@
   .stat-val.green { color: #15803d; }
   .stat-val.amber { color: #b45309; }
   .stat-val.red { color: #b91c1c; }
+  .stat-val.slate { color: #475569; }
   .stat-lbl {
-    font-size: 10px;
+    display: block;
+    font-size: 9.8px;
     color: var(--muted);
-    font-weight: 600;
+    font-weight: 700;
+  }
+  .stat-tap-hint {
+    display: block;
+    font-size: 8.5px;
+    color: #2563eb;
+    font-weight: 700;
+    margin-top: 1px;
   }
   .tabs-bar {
     display: grid;
@@ -437,6 +456,302 @@
     background: #fef9c3;
   }
   .cal-cell .c-d {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .cal-cell .c-val {
+    font-size: 8.5px;
+    font-weight: 800;
+    line-height: 1.1;
+    word-break: break-word;
+    padding: 1px 2px;
+    border-radius: 3px;
+    background: #eff6ff;
+    color: #1e40af;
+  }
+  .cal-cell .c-val.off { background: #f1f5f9; color: #64748b; }
+  .cal-cell .c-val.leave { background: #fee2e2; color: #b91c1c; }
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.65);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 440px;
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    padding: 12px;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 7px;
+    margin-bottom: 9px;
+    gap: 8px;
+  }
+  .modal-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .btn-close {
+    background: #f1f5f9;
+    border: none;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+  .stat-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .stat-list-item:last-child { border-bottom: none; }
+  .stat-list-item:active { background: #eff6ff; }
+  .pin-display {
+    letter-spacing: 8px;
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+    padding: 8px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+    color: var(--navy);
+  }
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .key-btn {
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .key-btn:active { background: #e2e8f0; }
+  .key-btn.ok { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .key-btn.clr { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+  .admin-sec {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+  }
+  .admin-sec h4 {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+  .admin-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+  }
+  .btn-prim {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-sec {
+    background: #e2e8f0;
+    color: var(--text);
+    border: none;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hint-txt { font-size: 10.5px; color: var(--muted); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-top">
+    <div class="brand-box" id="brandTrigger" title="Double tap for Admin">
+      <div class="brand-logo-wrap" id="headerLogoBox">
+        <svg id="defaultEmblem" viewBox="0 0 64 64" width="40" height="40">
+          <circle cx="32" cy="32" r="28" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6 4"/>
+          <path d="M12 36 L44 36 L52 26 L46 26 L42 32 L14 32 Z" fill="#facc15"/>
+          <rect x="34" y="18" width="6" height="10" fill="#ef4444"/>
+          <path d="M18 22 L28 22 L28 32 L18 32 Z" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="32" y="54" text-anchor="middle" fill="#f87171" font-size="8" font-weight="900">CSL DGR</text>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title" id="appHeading">CSL DGR SECURITY<span class="sync-pill" id="syncStatusPill">Cloud Sync</span></div>
+        <div class="brand-sub" id="appSubtitle">December 2026 Roster</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-cal" id="openCalBtn">📅 കലണ്ടർ</button>
+      <button type="button" class="btn-gear" id="openAdminBtn" title="Admin">⚙️</button>
+    </div>
+  </div>
+</header>
+
+<div class="date-strip-wrap">
+  <div class="date-strip-meta">
+    <span id="selectedDateLabel">2026-12-15 (Tuesday)</span>
+    <span id="monthTitleShort">DEC 2026</span>
+  </div>
+  <div class="date-strip" id="dateStrip"></div>
+</div>
+
+<!-- Clickable Summary Cards: Duty / Leave / Off / Double Duty -->
+<div class="stats-row">
+  <div class="stat-box" id="cardDuty" title="ഡ്യൂട്ടിയിലുള്ളവരുടെ പേരുകൾ കാണാൻ ക്ലിക്ക് ചെയ്യുക">
+    <span class="stat-val green" id="statActive">0</span>
+    <span class="stat-lbl">ഡ്യൂട്ടിയിൽ</span>
+    <span class="stat-tap-hint">പേരുകൾ കാണുക</span>
+  </div>
+  <div class="stat-box" id="cardLeave" title="ലീവിലുള്ളവരുടെ പേരുകൾ കാണാൻ ക്ലിക്ക് ചെയ്യുക">
+    <span class="stat-val red" id="statLeave">0</span>
+    <span class="stat-lbl">ലീവ് (L)</span>
+    <span class="stat-tap-hint">പേരുകൾ കാണുക</span>
+  </div>
+  <div class="stat-box" id="cardOff" title="OFF ഉള്ളവരുടെ പേരുകൾ കാണാൻ ക്ലിക്ക് ചെയ്യുക">
+    <span class="stat-val slate" id="statOff">0</span>
+    <span class="stat-lbl">OFF</span>
+    <span class="stat-tap-hint">പേരുകൾ കാണുക</span>
+  </div>
+  <div class="stat-box" id="cardDouble" title="ഡബിൾ ഡ്യൂട്ടി എടുത്തവരുടെ പേരുകൾ കാണാൻ ക്ലിക്ക് ചെയ്യുക">
+    <span class="stat-val amber" id="statDouble">0</span>
+    <span class="stat-lbl">ഡബിൾ ഡ്യൂട്ടി</span>
+    <span class="stat-tap-hint">പേരുകൾ കാണുക</span>
+  </div>
+</div>
+
+<div class="tabs-bar">
+  <button type="button" class="tab-btn active" data-tab="all">📋 മുഴുവൻ ഡ്യൂട്ടി</button>
+  <button type="button" class="tab-btn" data-tab="post">🏢 പോസ്റ്റ് തിരിച്ച്</button>
+  <button type="button" class="tab-btn" data-tab="my">👤 എന്റെ ഡ്യൂട്ടി</button>
+</div>
+
+<div id="commonFilterBar" class="filter-bar">
+  <input type="text" id="searchInput" class="search-input" placeholder="പേര്, SL അല്ലെങ്കിൽ ഡ്യൂട്ടി തിരയുക...">
+  <select id="statusFilter" class="filter-select">
+    <option value="ALL">എല്ലാം</option>
+    <option value="DUTY">ഡ്യൂട്ടിയിൽ</option>
+    <option value="DOUBLE">ഡബിൾ ഡ്യൂട്ടി</option>
+    <option value="OFF">OFF</option>
+    <option value="L">ലീവ് (L)</option>
+  </select>
+</div>
+
+<div id="tabAll" class="section-wrap">
+  <div class="table-card">
+    <table class="roster-tbl">
+      <thead>
+        <tr>
+          <th class="sl-col">SL</th>
+          <th>NAME</th>
+          <th style="width:110px;text-align:right;">DUTY</th>
+        </tr>
+      </thead>
+      <tbody id="allRosterBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="tabPost" class="section-wrap hidden">
+  <div class="post-grid" id="postGridContainer"></div>
+</div>
+
+<div id="tabMy" class="section-wrap hidden">
+  <select id="myStaffSelect" class="my-select"></select>
+  <div class="my-summary-card">
+    <div class="my-summary-top">
+      <span class="my-name-title" id="mySelectedName">DESAPUTHRAN K</span>
+      <span class="my-today-pill" id="mySelectedDayDuty">Day 15: OFF</span>
+    </div>
+    <div class="my-metrics">
+      <div class="my-metric-box"><strong id="myDutyCount">0</strong><span>ആകെ ഡ്യൂട്ടി</span></div>
+      <div class="my-metric-box"><strong id="myLeaveCount">0</strong><span>ലീവ് (L)</span></div>
+      <div class="my-metric-box"><strong id="myOffCount">0</strong><span>OFF</span></div>
+    </div>
+  </div>
+  <div class="cal-7-grid" id="myMonthCalendar"></div>
+</div>
+
+<!-- Category Staff List Popup Modal (Duty / Leave / Off / Double Duty) -->
+<div class="modal-backdrop" id="categoryListModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-title" id="categoryModalTitle">വിവരങ്ങൾ</span>
+      <button type="button" class="btn-close" id="closeCategoryModal">✕</button>
+    </div>
+    <input type="text" id="categorySearchInput" class="search-input" placeholder="ഈ ലിസ്റ്റിൽ പേര് തിരയുക..." style="width:100%;margin-bottom:8px;">
+    <div class="table-card" id="categoryListBody"></div>
+  </div>
+</div>
+
+<!-- Month Calendar Popup Modal -->
+<div class="modal-backdrop" id="calModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-title" id="calModalTitle">December 2026 Calendar</span>
+      <button type="button" class="btn-close" id="closeCalModal">✕</button>
+    </div>
+    <div class="cal-7-grid" id="popupMonthGrid"></div>
+  </div>
+</div>
+
+<!-- PIN & Admin Modal -->
+<div class="modal-backdrop" id="adminModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-title">CSL DGR Admin Control (VIJIMON)</span>
+      <button type="button" class="btn-close" id="closeAdminModal">✕</button>
+    </div>
+
+    <div id="pinGate">
+      <div class="pin-display" id="pinDots">••••</div>
+      <div class="keypad">
+        <button type="button" class="key-btn" data-k="1">1</button>
+        <button type="button" class="key-btn" data-k="2">2</button>
+        <button type="button" class="key-btn" data-k="3">3</button>
+        <button type="button" class="key-btn" data-k="4">4</button>
+        <button type="button" class="key-btn" dcal-cell .c-d {
     font-size: 10px;
     font-weight: 800;
     color: var(--muted);
