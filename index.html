@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ml">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,27 +9,26 @@
     :root {
       --navy: #0b2149;
       --navy-2: #12326b;
-      --accent: #0ea5e9;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --green: #16a34a;
-      --amber: #d97706;
       --red: #dc2626;
+      --amber: #d97706;
       --purple: #7c3aed;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 48px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 44px; }
     .topbar {
       background: linear-gradient(135deg, var(--navy), var(--navy-2));
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 14px;
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.14);
     }
     .topbar-inner {
       max-width: 1100px;
@@ -37,44 +36,50 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
       flex-shrink: 0;
       border: 1px solid rgba(255,255,255,0.25);
       background: #050d1c;
     }
-    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: 0.4px; }
-    .brand-sub { font-size: 12px; opacity: 0.85; margin-top: 2px; }
-    .icon-btn {
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.3px; white-space: nowrap; }
+    .brand-sub { font-size: 11px; opacity: 0.9; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .pill-btn {
       background: rgba(255,255,255,0.14);
       border: 1px solid rgba(255,255,255,0.25);
       color: #fff;
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 600;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
-    .container { max-width: 1100px; margin: 14px auto; padding: 0 12px; }
+    .container { max-width: 1100px; margin: 12px auto; padding: 0 12px; }
+    .date-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
     .date-strip {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding: 6px 2px 10px;
-      scrollbar-width: thin;
+      padding: 4px 2px 10px;
     }
     .date-chip {
-      min-width: 44px;
-      padding: 8px 6px;
+      min-width: 48px;
+      padding: 7px 6px;
       border-radius: 10px;
       background: var(--card);
       border: 1px solid var(--border);
@@ -86,67 +91,107 @@
       background: var(--navy);
       color: #fff;
       border-color: var(--navy);
-      font-weight: 700;
     }
-    .date-chip .d-num { font-size: 14px; font-weight: 700; }
-    .date-chip .d-wk { font-size: 10px; opacity: 0.75; }
+    .date-chip .d-wk { font-size: 10px; opacity: 0.8; font-weight: 600; }
+    .date-chip .d-num { font-size: 14px; font-weight: 800; margin-top: 1px; }
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    @media (min-width: 640px) {
-      .summary-grid { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 600px) {
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .stat-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
       cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .stat-card:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15,23,42,0.06); }
-    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .stat-val { font-size: 22px; font-weight: 900; }
     .c-duty { color: var(--green); }
     .c-leave { color: var(--red); }
     .c-off { color: var(--amber); }
     .c-double { color: var(--purple); }
-    .toolbar {
+    .stat-label { font-size: 12px; font-weight: 700; margin-top: 4px; line-height: 1.25; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .mode-tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .search-input {
-      flex: 1;
-      min-width: 200px;
-      padding: 10px 12px;
+    .mode-btn {
+      padding: 8px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
-      font-size: 14px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
+    .mode-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .search-input, .post-select {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 13px;
+    }
+    .search-input { flex: 1; min-width: 180px; }
+    .post-select { min-width: 115px; font-weight: 700; }
     .table-wrap {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow-x: auto;
     }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: #f8fafc; font-weight: 700; color: var(--muted); }
-    .badge {
+    th, td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 800; color: var(--navy); font-size: 12px; }
+    th:last-child, td:last-child { text-align: right; }
+    .duty-pill {
       display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
+      padding: 4px 8px;
+      border-radius: 7px;
       font-size: 11px;
-      font-weight: 700;
-      background: #e0f2fe;
-      color: #0369a1;
+      font-weight: 800;
+      background: #dbeafe;
+      color: #1d4ed8;
     }
+    .duty-pill.off-pill { background: #fef3c7; color: #b45309; }
+    .duty-pill.leave-pill { background: #fee2e2; color: #b91c1c; }
+    .admin-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .admin-panel.open { display: block; }
+    .form-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    select, .btn-primary {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .btn-primary { background: var(--navy); color: #fff; border: none; font-weight: 700; cursor: pointer; }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -160,71 +205,32 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--card);
-      border-radius: 16px;
+      border-radius: 14px;
       width: 100%;
-      max-width: 560px;
-      max-height: 85vh;
+      max-width: 540px;
+      max-height: 82vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
     .modal-head {
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-weight: 700;
+      font-weight: 800;
     }
-    .modal-body { padding: 14px 16px; overflow-y: auto; }
-    .close-btn {
-      background: #f1f5f9;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .admin-panel {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .admin-panel.open { display: block; }
-    .form-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    select, .btn-primary {
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 13px;
-    }
-    .btn-primary {
-      background: var(--navy);
-      color: #fff;
-      border: none;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .modal-body { padding: 12px 14px; overflow-y: auto; font-size: 13px; }
+    .close-btn { background: #f1f5f9; border: none; border-radius: 8px; padding: 5px 9px; cursor: pointer; font-weight: 700; }
     .app-footer {
       max-width: 1100px;
-      margin: 24px auto 0;
-      padding: 12px 16px;
+      margin: 20px auto 0;
+      padding: 10px 14px;
       text-align: center;
       font-size: 12px;
       color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .footer-icon {
-      width: 20px;
-      height: 20px;
-      border-radius: 5px;
-      flex-shrink: 0;
+      font-weight: 700;
     }
   </style>
 </head>
@@ -239,16 +245,24 @@
           <rect x="102" y="54" width="18" height="28" fill="#ef4444"/>
           <text x="96" y="162" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="22" font-weight="900">CSL DGR</text>
         </svg>
-        <div>
+        <div style="min-width:0">
           <div class="brand-title">CSL DGR SECURITY</div>
-          <div class="brand-sub" id="syncStatus">December 2026 Duty Roster • Live Cloud Sync</div>
+          <div class="brand-sub" id="syncStatus">December 2026 Roster • Live Cloud Sync</div>
         </div>
       </div>
-      <button class="icon-btn" id="adminToggleBtn">⚙️ Admin</button>
+      <div class="top-actions">
+        <button class="pill-btn" id="refreshBtn">🔄 Sync</button>
+        <button class="pill-btn" id="adminToggleBtn">⚙️</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
+    <div class="date-meta-row">
+      <span id="fullDateLabel">2026-12-16 (Wednesday)</span>
+      <span>DEC 2026</span>
+    </div>
+
     <div class="date-strip" id="dateStrip"></div>
 
     <section class="admin-panel" id="adminPanel">
@@ -256,15 +270,20 @@
       <div class="form-row">
         <select id="staffSelect"></select>
         <select id="shiftSelect">
-          <option value="G">General (G)</option>
-          <option value="A">Shift A</option>
-          <option value="B">Shift B</option>
-          <option value="C">Shift C</option>
-          <option value="D">Double Duty (D)</option>
-          <option value="L">Leave (L)</option>
-          <option value="OFF">Off (OFF)</option>
+          <option value="G">G</option>
+          <option value="OFF">OFF</option>
+          <option value="L">L</option>
+          <option value="Q3/C">Q3/C</option>
+          <option value="Q3/B">Q3/B</option>
+          <option value="CP/STR/C">CP/STR/C</option>
+          <option value="CP/STR/B">CP/STR/B</option>
+          <option value="CP">CP</option>
+          <option value="NG">NG</option>
+          <option value="CCTV/B">CCTV/B</option>
+          <option value="ISRF/2/C">ISRF/2/C</option>
+          <option value="CIVIL/DF">CIVIL/DF</option>
         </select>
-        <button class="btn-primary" id="saveShiftBtn">Update Duty</button>
+        <button class="btn-primary" id="saveShiftBtn">Save</button>
       </div>
       <div class="form-row">
         <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" />
@@ -273,35 +292,47 @@
 
     <section class="summary-grid">
       <div class="stat-card" data-filter="duty">
-        <div class="stat-label">On Duty</div>
-        <div class="stat-val c-duty" id="cntDuty">0</div>
+        <div class="stat-val c-duty" id="cntDuty">68</div>
+        <div class="stat-label">ഡ്യൂട്ടിയിൽ</div>
+        <div class="stat-sub">പേരുകൾ കാണുക</div>
       </div>
       <div class="stat-card" data-filter="leave">
-        <div class="stat-label">On Leave</div>
-        <div class="stat-val c-leave" id="cntLeave">0</div>
+        <div class="stat-val c-leave" id="cntLeave">4</div>
+        <div class="stat-label">ലീവ് (L)</div>
+        <div class="stat-sub">പേരുകൾ കാണുക</div>
       </div>
       <div class="stat-card" data-filter="off">
-        <div class="stat-label">Weekly Off</div>
-        <div class="stat-val c-off" id="cntOff">0</div>
+        <div class="stat-val c-off" id="cntOff">36</div>
+        <div class="stat-label">OFF</div>
+        <div class="stat-sub">പേരുകൾ കാണുക</div>
       </div>
       <div class="stat-card" data-filter="double">
-        <div class="stat-label">Double Duty</div>
-        <div class="stat-val c-double" id="cntDouble">0</div>
+        <div class="stat-val c-double" id="cntDouble">4</div>
+        <div class="stat-label">ഡബിൾ ഡ്യൂട്ടി</div>
+        <div class="stat-sub">പേരുകൾ കാണുക</div>
       </div>
     </section>
 
-    <div class="toolbar">
-      <input type="text" class="search-input" id="searchInput" placeholder="Search staff name, ID, or post..." />
+    <div class="mode-tabs">
+      <button class="mode-btn active" id="tabAll">📋 മുഴുവൻ ഡ്യൂട്ടി</button>
+      <button class="mode-btn" id="tabPost">🏢 പോസ്റ്റ് തിരിച്ച്</button>
+      <button class="mode-btn" id="tabMine">👤 എന്റെ ഡ്യൂട്ടി</button>
+    </div>
+
+    <div class="filter-row">
+      <input type="text" class="search-input" id="searchInput" placeholder="പേര്, SL അല്ലെങ്കിൽ ഡ്യൂട്ടി തിരയുക..." />
+      <select class="post-select" id="dutyFilterSelect">
+        <option value="">എല്ലാം</option>
+      </select>
     </div>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>#</th>
-            <th>Staff</th>
-            <th>Post</th>
-            <th id="dayColHeader">Day</th>
+            <th>SL</th>
+            <th>NAME</th>
+            <th>DUTY</th>
           </tr>
         </thead>
         <tbody id="rosterBody"></tbody>
@@ -310,21 +341,229 @@
   </main>
 
   <footer class="app-footer">
-    <svg class="footer-icon" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect width="192" height="192" rx="42" fill="#050d1c"/>
-      <circle cx="96" cy="96" r="62" fill="none" stroke="#1d9bf0" stroke-width="10" stroke-dasharray="14 9"/>
-      <path d="M40 112 L128 112 L150 84 L134 84 L122 100 L46 100 Z" fill="#facc15"/>
-    </svg>
-    <span>VIJIMON K</span>
+    VIJIMON K
   </footer>
 
   <div class="modal-backdrop" id="listModal">
     <div class="modal">
       <div class="modal-head">
-        <span id="modalTitle">Staff List</span>
+        <span id="modalTitle">പട്ടിക</span>
         <button class="close-btn" id="closeModalBtn">✕</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const DB_URL = "https://csl-dgr-security-default-rtdb.firebaseio.com";
+    const DB_PATH = "cslDgrRoster/v3_dec2026";
+    const ADMIN_PIN_B64 = "NzAxNjEx";
+    const STORAGE_KEY = "csl_dgr_roster_v3_dec2026_cache";
+    const MY_NAME_KEY = "csl_dgr_my_name";
+
+    const year = 2026, monthIndex = 11;
+    const totalDays = new Date(year, monthIndex + 1, 0).getDate();
+    let selectedDay = Math.min(new Date().getDate(), totalDays);
+    let viewMode = "all";
+    let isAdminUnlocked = false;
+
+    const sampleNames = [
+      ["DESAPUTHRAN K", "OFF"],
+      ["SREEKUMAR P", "Q3/C"],
+      ["JAYAKUMAR TK", "Q3/B"],
+      ["SUDEVAN D", "CP/STR/C"],
+      ["ANIL KUMAR AG", "OFF"],
+      ["VINOD KUMAR S", "CP/STR/B"],
+      ["ROY PC", "CP"],
+      ["MADHU MK", "NG"],
+      ["AJEESH K", "CCTV/B"],
+      ["ALEX P THOMAS", "ISRF/2/C"],
+      ["ANANDAN K", "CIVIL/DF"]
+    ];
+
+    let staffList = sampleNames.map(([name, baseDuty], i) => {
+      const days = {};
+      for (let d = 1; d <= totalDays; d++) days[d] = baseDuty;
+      return { sl: i + 1, name, days };
+    });
+
+    function classifyCode(code) {
+      const c = String(code || "").trim().toUpperCase();
+      if (!c || c === "-") return "other";
+      if (c.includes("+") || c.includes("DOUBLE") || c.startsWith("DD")) return "double";
+      if (c === "L" || c.startsWith("CL") || c.startsWith("SL") || c.startsWith("EL")) return "leave";
+      if (c === "OFF" || c === "WO" || c === "H") return "off";
+      return "duty";
+    }
+
+    function saveLocalCache() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(staffList)); } catch (e) {}
+    }
+
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) staffList = parsed;
+        }
+      } catch (e) {}
+    }
+
+    async function syncFromCloud() {
+      try {
+        const res = await fetch(`${DB_URL}/${DB_PATH}.json`);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            staffList = data.map((s, idx) => ({
+              sl: s.sl || idx + 1,
+              name: s.name || s.id || ("Staff " + (idx + 1)),
+              days: s.days || {}
+            }));
+            saveLocalCache();
+            document.getElementById("syncStatus").textContent = "December 2026 Roster • Live Synced";
+          }
+        }
+      } catch (e) {
+        document.getElementById("syncStatus").textContent = "December 2026 Roster • Offline Cache";
+      }
+      renderAll();
+    }
+
+    async function pushToCloud() {
+      saveLocalCache();
+      try {
+        await fetch(`${DB_URL}/${DB_PATH}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(staffList)
+        });
+        document.getElementById("syncStatus").textContent = "December 2026 Roster • Saved";
+      } catch (e) {}
+    }
+
+    function renderDateStrip() {
+      const strip = document.getElementById("dateStrip");
+      const wkShort = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const wkFull = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const dt = new Date(year, monthIndex, selectedDay);
+      const dayStr = String(selectedDay).padStart(2, "0");
+      document.getElementById("fullDateLabel").textContent = `${year}-12-${dayStr} (${wkFull[dt.getDay()]})`;
+
+      strip.innerHTML = "";
+      for (let d = 1; d <= totalDays; d++) {
+        const wk = wkShort[new Date(year, monthIndex, d).getDay()];
+        const chip = document.createElement("div");
+        chip.className = "date-chip" + (d === selectedDay ? " active" : "");
+        chip.innerHTML = `<div class="d-wk">${wk}</div><div class="d-num">${d}</div>`;
+        chip.onclick = () => { selectedDay = d; renderAll(); };
+        strip.appendChild(chip);
+      }
+      const activeEl = strip.children[selectedDay - 1];
+      if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+
+    function renderAll() {
+      renderDateStrip();
+
+      let duty = 0, leave = 0, off = 0, doubleDuty = 0;
+      const dutySet = new Set();
+
+      staffList.forEach(s => {
+        const code = (s.days && s.days[selectedDay]) || "-";
+        if (code && code !== "-") dutySet.add(String(code).trim());
+        const cat = classifyCode(code);
+        if (cat === "duty") duty++;
+        else if (cat === "leave") leave++;
+        else if (cat === "off") off++;
+        else if (cat === "double") doubleDuty++;
+      });
+
+      document.getElementById("cntDuty").textContent = duty;
+      document.getElementById("cntLeave").textContent = leave;
+      document.getElementById("cntOff").textContent = off;
+      document.getElementById("cntDouble").textContent = doubleDuty;
+
+      const dutySelect = document.getElementById("dutyFilterSelect");
+      const prevDuty = dutySelect.value;
+      dutySelect.innerHTML = `<option value="">എല്ലാം</option>` +
+        Array.from(dutySet).sort().map(d => `<option value="${d}">${d}</option>`).join("");
+      if (prevDuty) dutySelect.value = prevDuty;
+
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const selectedDuty = dutySelect.value;
+      const savedMyName = (localStorage.getItem(MY_NAME_KEY) || "").toLowerCase();
+
+      let rows = staffList.map((s, idx) => ({
+        sl: s.sl || (idx + 1),
+        name: s.name,
+        duty: (s.days && s.days[selectedDay]) || "-"
+      })).filter(r => {
+        const matchQ = !q ||
+          String(r.name).toLowerCase().includes(q) ||
+          String(r.sl).toLowerCase().includes(q) ||
+          String(r.duty).toLowerCase().includes(q);
+        const matchDuty = !selectedDuty || r.duty === selectedDuty;
+        const matchMine = viewMode !== "mine" || (!savedMyName || String(r.name).toLowerCase().includes(savedMyName));
+        return matchQ && matchDuty && matchMine;
+      });
+
+      if (viewMode === "post") {
+        rows.sort((a, b) => String(a.duty).localeCompare(String(b.duty)));
+      }
+
+      document.getElementById("rosterBody").innerHTML = rows.map(r => {
+        const cls = r.duty === "OFF" ? "off-pill" : (r.duty === "L" ? "leave-pill" : "");
+        return `<tr>
+          <td>${r.sl}</td>
+          <td><strong>${r.name}</strong></td>
+          <td><span class="duty-pill ${cls}">${r.duty}</span></td>
+        </tr>`;
+      }).join("");
+
+      const staffSel = document.getElementById("staffSelect");
+      const prevStaff = staffSel.value;
+      staffSel.innerHTML = staffList.map((s, i) => `<option value="${i}">${s.sl || i + 1}. ${s.name}</option>`).join("");
+      if (prevStaff) staffSel.value = prevStaff;
+    }
+
+    function openCategoryModal(category, label) {
+      const matches = staffList.filter(s => classifyCode(s.days && s.days[selectedDay]) === category);
+      document.getElementById("modalTitle").textContent = `${label} • Day ${selectedDay} (${matches.length})`;
+      document.getElementById("modalBody").innerHTML = matches.length
+        ? matches.map((s, i) => `<div style="padding:7px 0;border-bottom:1px solid #e2e8f0">${i + 1}. <b>${s.name}</b> — ${s.days[selectedDay]}</div>`).join("")
+        : "<p>പട്ടികയിൽ പേരുകളില്ല.</p>";
+      document.getElementById("listModal").classList.add("open");
+    }
+
+    document.querySelectorAll(".stat-card").forEach(card => {
+      card.onclick = () => {
+        const f = card.getAttribute("data-filter");
+        const labels = { duty: "ഡ്യൂട്ടിയിൽ", leave: "ലീവ് (L)", off: "OFF", double: "ഡബിൾ ഡ്യൂട്ടി" };
+        openCategoryModal(f, labels[f]);
+      };
+    });
+
+    document.getElementById("tabAll").onclick = () => {
+      viewMode = "all";
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tabAll").classList.add("active");
+      renderAll();
+    };
+
+    document.getElementById("tabPost").onclick = () => {
+      viewMode = "post";
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tabPost").classList.add("active");
+      renderAll();
+    };
+
+    document.getElementById("tabMine").onclick = () => {
+      viewMode = "mine";
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tabMine").classList.add("active");
+      const current = localStorage.getItemody" id="modalBody"></div>
     </div>
   </div>
 
