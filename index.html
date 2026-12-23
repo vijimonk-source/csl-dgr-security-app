@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CSL DGR SECURITY - December 2026 Roster</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<style>
+  :root {
+    --navy: #0b2149;
+    --navy-2: #122f63;
+    --accent: #facc15;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --off-bg: #f1f5f9;
+    --off-txt: #64748b;
+    --leave-bg: #fee2e2;
+    --leave-txt: #b91c1c;
+    --duty-bg: #dbeafe;
+    --duty-txt: #1d4ed8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Malayalam', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 540px;
+    margin: 0 auto;
+    min-height: 100vh;
+    font-size: 13px;
+    line-height: 1.35;
+    padding-bottom: 24px;
+  }
+  .app-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #fff;
+    padding: 9px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 2px 8px rgba(11,33,73,0.22);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .brand-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    cursor: pointer;
+    user-select: none;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(250,204,21,0.28);
+    border-radius: 10px;
+    padding: 5px 8px;
+  }
+  .brand-logo-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    background: #050d1c;
+    border: 1.5px solid #38bdf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .brand-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sync-pill {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 99px;
+    margin-left: 5px;
+    background: rgba(34,197,94,0.2);
+    color: #86efac;
+    border: 1px solid rgba(134,239,172,0.35);
+    vertical-align: middle;
+  }
+  .brand-sub { font-size: 10.5px; color: #cbd5e1; white-space: nowrap; }
+  .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .btn-cal {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-gear {
+    background: rgba(255,255,255,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(250,204,21,0.35);
+    border-radius: 6px;
+    padding: 4px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .date-strip-wrap {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 8px;
+  }
+  .date-strip-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 5px;
+    padding: 0 2px;
+  }
+  .date-strip {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .date-strip::-webkit-scrollbar { display: none; }
+  .day-pill {
+    flex: 0 0 auto;
+    min-width: 40px;
+    padding: 4px 5px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    text-align: center;
+    cursor: pointer;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .day-pill .d-num { display: block; font-size: 12px; font-weight: 800; color: var(--text); }
+  .day-pill.active { background: var(--navy); border-color: var(--navy); color: #e2e8f0; }
+  .day-pill.active .d-num { color: var(--accent); }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    padding: 6px 8px 4px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  }
+  .stat-box:hover { border-color: var(--navy); box-shadow: 0 2px 6px rgba(11,33,73,0.12); }
+  .stat-box:active { transform: scale(0.97); background: #eff6ff; }
+  .stat-val { display: block; font-size: 14px; font-weight: 800; color: var(--navy); }
+  .stat-val.green { color: #15803d; }
+  .stat-val.amber { color: #b45309; }
+  .stat-val.red { color: #b91c1c; }
+  .stat-val.slate { color: #475569; }
+  .stat-lbl { display: block; font-size: 9.8px; color: var(--muted); font-weight: 700; }
+  .stat-tap-hint { display: block; font-size: 8.5px; color: #2563eb; font-weight: 700; margin-top: 1px; }
+  .tabs-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px 8px 6px;
+  }
+  .tab-btn {
+    padding: 6px 4px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .filter-bar { padding: 0 8px 6px; display: flex; gap: 5px; }
+  .search-input {
+    flex: 1;
+    padding: 6px 8px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12px;
+    color: var(--text);
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--navy); }
+  .filter-select {
+    padding: 6px 6px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+    outline: none;
+  }
+    .export-bar {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .btn-exp {
+    background: #ffffff;
+    color: var(--navy);
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    flex: 1;
+    min-width: 110px;
+    text-align: center;
+  }
+  .btn-exp.primary {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+.section-wrap { padding: 0 8px; }
+  .table-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  table.roster-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.roster-tbl th {
+    background: #e2e8f0;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 6px;
+    text-align: left;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  table.roster-tbl td { padding: 5px 6px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  table.roster-tbl tr:last-child td { border-bottom: none; }
+  table.roster-tbl tr.clickable-row { cursor: pointer; }
+  table.roster-tbl tr.clickable-row:active { background: #eff6ff; }
+  .sl-col { width: 34px; color: var(--muted); font-weight: 700; text-align: center; }
+  .name-col { font-weight: 700; color: var(--text); font-size: 11.5px; }
+  .duty-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: var(--duty-bg);
+    color: var(--duty-txt);
+    white-space: nowrap;
+  }
+  .duty-badge.off { background: var(--off-bg); color: var(--off-txt); }
+  .duty-badge.leave { background: var(--leave-bg); color: var(--leave-txt); }
+  .duty-badge.multi { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+  .post-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .post-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .post-code {
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--navy);
+    background: #e0f2fe;
+    padding: 3px 7px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .post-staff { font-size: 11.5px; font-weight: 700; color: var(--text); text-align: right; }
+  .my-select {
+    width: 100%;
+    padding: 7px 8px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 7px;
+  }
+  .my-summary-card {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin-bottom: 8px;
+  }
+  .my-summary-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .my-name-title { font-size: 13px; font-weight: 800; }
+  .my-today-pill {
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+  .my-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; text-align: center; }
+  .my-metric-box { background: rgba(255,255,255,0.12); border-radius: 6px; padding: 4px; }
+  .my-metric-box strong { display: block; font-size: 13px; color: var(--accent); }
+  .my-metric-box span { font-size: 10px; color: #e2e8f0; }
+  .cal-7-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px;
+  }
+    .day-pill.red-day .d-num, .day-pill.red-day span { color: #dc2626 !important; font-weight: 800; }
+  .day-pill.active.red-day .d-num { color: #fca5a5 !important; }
+  .cal-cell.red-day .c-d { color: #dc2626 !important; font-weight: 900; }
+  .cal-cell.red-day { border-color: #fecaca; background: #fff5f5; }
+  .cal-cell.red-day.selected { border: 1.5px solid #dc2626; background: #fee2e2; }
+  .cal-dow.red-dow { color: #dc2626 !important; }
+.cal-dow { text-align: center; font-size: 10px; font-weight: 800; color: var(--muted); padding-bottom: 2px; }
+  .cal-cell {
+    min-height: 44px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 2px;
+    text-align: center;
+    background: #fff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cal-cell.empty { border: none; background: transparent; cursor: default; }
+  .cal-cell.selected { border: 1.5px solid var(--navy); background: #fef9c3; }
+  .cal-cell .c-d { font-size: 10px; font-weight: 800; color: var(--muted); }
+  .cal-cell .c-val {
+    font-size: 8.5px;
+    font-weight: 800;
+    line-height: 1.1;
+    word-break: break-word;
+    padding: 1px 2px;
+    border-radius: 3px;
+    background: #eff6ff;
+    color: #1e40af;
+  }
+  .cal-cell .c-val.off { background: #f1f5f9; color: #64748b; }
+  .cal-cell .c-val.leave { background: #fee2e2; color: #b91c1c; }
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.65);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 440px;
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    padding: 12px;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 7px;
+    margin-bottom: 9px;
+    gap: 8px;
+  }
+  .modal-title { font-size: 13px; font-weight: 800; color: var(--navy); }
+  .btn-close {
+    background: #f1f5f9;
+    border: none;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+  .stat-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .stat-list-item:last-child { border-bottom: none; }
+  .stat-list-item:active { background: #eff6ff; }
+  .pin-display {
+    letter-spacing: 8px;
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+    padding: 8px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+    color: var(--navy);
+  }
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .key-btn {
+    padding: 11px 6px;
+    font-size: 15px;
+    font-weight: 800;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--navy);
+    cursor: pointer;
+    text-align: center;
+  }
+  .key-btn:active { background: #e2e8f0; }
+  .key-btn.ok { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .key-btn.clr { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+  .admin-sec {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+  }
+  .admin-sec h4 { font-size: 11.5px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+  .admin-row { display: flex; gap: 5px; margin-bottom: 5px; flex-wrap: wrap; }
+  .btn-prim {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-sec {
+    background: #e2e8f0;
+    color: var(--text);
+    border: none;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hint-txt { font-size: 10.5px; color: var(--muted); }
+  .hidden { display: none !important; }
+  .app-footer {
+    max-width: 540px;
+    margin: 14px auto 0;
+    padding: 8px 10px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-top">
+    <div class="brand-box" id="brandTrigger" title="Double tap for Admin">
+      <div class="brand-logo-wrap" id="headerLogoBox">
+        <svg id="defaultEmblem" viewBox="0 0 64 64" width="40" height="40">
+          <circle cx="32" cy="32" r="28" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6 4"/>
+          <path d="M12 36 L44 36 L52 26 L46 26 L42 32 L14 32 Z" fill="#facc15"/>
+          <rect x="34" y="18" width="6" height="10" fill="#ef4444"/>
+          <path d="M18 22 L28 22 L28 32 L18 32 Z" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="32" y="54" text-anchor="middle" fill="#f87171" font-size="8" font-weight="900">CSL DGR</text>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title" id="appHeading">CSL DGR SECURITY<span class="sync-pill" id="syncStatusPill">Cloud Sync</span></div>
+        <div class="brand-sub" id="appSubtitle">December 2026 Roster</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-cal" id="openCalBtn">📅 കലണ്ടർ</button>
+      <button type="button" class="btn-gear" id="openAdminBtn" title="Admin" onclick="if(typeof openAdminPinGate==='function')openAdminPinGate()">⚙️</button>
+    </div>
+  </div>
+</header>
+
+<div class="date-strip-wrap">
+  <div class="date-strip-meta">
+    <span id="selectedDateLabel">2026-12-16 (Wednesday)</span>
+    <select id="monthSelector" class="filter-select" style="padding:2px 6px;font-size:11px;font-weight:800;" title="മാസം തിരഞ്ഞെടുക്കുക"></select>
+  </div>
+  <div class="date-strip" id="dateStrip"></div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-box" id="cardDuty" title="ഡ്യൂട്ടിയിലുള്ളവരുടെ പേരുകൾ കാണാൻ ക്ലിക്ക് ചെയ്യുക">
+    <span class="stat-val green" id="statActive">0</span>
+    <span class="stat-lbl">ഡ്യൂട്ടിയിൽ</span>
+    <span class="stat-tap-hint">പേരുകൾ കാണുക</span>
+  </div>
+  <div class="stat-box" id="cardLeave" title="ലീവിലുള്ളവരുടെ പേരുകൾ കാണാൻ ക്ലിക്ക് ചെയ്യുക">
+    <span class="stat-val red" id="statLeave">0</span>
+    <span class="stat-lbl">ലീവ് (L)</span>
+    <span class="stat-tap-hint">പേരുകൾ കാണുക</span>
+  </div>
+  <div class="stat-box" id="cardOff" title="OFF ഉള്ളവരുടെ പേരുകൾ കാണാൻ ക്ലിക്ക് ചെയ്യുക">
+    <span class="stat-val slate" id="statOff">0</span>
+    <span class="stat-lbl">OFF</span>
+    <span class="stat-tap-hint">പേരുകൾ കാണുക</span>
+  </div>
+  <div class="stat-box" id="cardDouble" title="ഡബിൾ ഡ്യൂട്ടി എടുത്തവരുടെ പേരുകൾ കാണാൻ ക്ലിക്ക് ചെയ്യുക">
+    <span class="stat-val amber" id="statDouble">0</span>
+    <span class="stat-lbl">ഡബിൾ ഡ്യൂട്ടി</span>
+    <span class="stat-tap-hint">പേരുകൾ കാണുക</span>
+  </div>
+</div>
+
+<div class="tabs-bar">
+  <button type="button" class="tab-btn active" data-tab="all">📋 മുഴുവൻ ഡ്യൂട്ടി</button>
+  <button type="button" class="tab-btn" data-tab="post">🏢 പോസ്റ്റ് തിരിച്ച്</button>
+  <button type="button" class="tab-btn" data-tab="my">👤 എന്റെ ഡ്യൂട്ടി</button>
+</div>
+
+<div id="commonFilterBar" class="filter-bar">
+  <input type="text" id="searchInput" class="search-input" placeholder="പേര്, SL അല്ലെങ്കിൽ ഡ്യൂട്ടി തിരയുക...">
+  <select id="statusFilter" class="filter-select">
+    <option value="ALL">എല്ലാം</option>
+    <option value="DUTY">ഡ്യൂട്ടിയിൽ</option>
+    <option value="DOUBLE">ഡബിൾ ഡ്യൂട്ടി</option>
+    <option value="OFF">OFF</option>
+    <option value="L">ലീവ് (L)</option>
+  </select>
+</div>
+
+<div id="tabAll" class="section-wrap">
+  <div class="export-bar">
+    <button type="button" class="btn-exp primary" id="exportFullPdfBtn">📄 ഫുൾ ഡ്യൂട്ടി PDF</button>
+    <button type="button" class="btn-exp" id="exportDayPdfBtn">📅 ഈ ദിവസത്തെ PDF</button>
+  </div>
+  <div class="table-card">
+    <table class="roster-tbl">
+      <thead>
+        <tr>
+          <th class="sl-col">SL</th>
+          <th>NAME</th>
+          <th style="width:110px;text-align:right;">DUTY</th>
+        </tr>
+      </thead>
+      <tbody id="allRosterBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="tabPost" class="section-wrap hidden">
+  <div class="post-grid" id="postGridContainer"></div>
+</div>
+
+<div id="tabMy" class="section-wrap hidden">
+  <select id="myStaffSelect" class="my-select"></select>
+  <div class="my-summary-card">
+    <div class="my-summary-top">
+      <span class="my-name-title" id="mySelectedName">DESAPUTHRAN K</span>
+      <span class="my-today-pill" id="mySelectedDayDuty">Day 16: Q3/C</span>
+    </div>
+    <div class="my-metrics">
+      <div class="my-metric-box"><strong id="myDutyCount">0</strong><span>ആകെ ഡ്യൂട്ടി</span></div>
+      <div class="my-metric-box"><strong id="myLeaveCount">0</strong><span>ലീവ് (L)</span></div>
+      <div class="my-metric-box"><strong id="myOffCount">0</strong><span>OFF</span></div>
+    </div>
+  </div>
+  <div class="export-bar" style="margin-top:8px;">
+    <button type="button" class="btn-exp primary" id="exportMyPdfBtn">📄 എന്റെ ഡ്യൂട്ടി PDF</button>
+  </div>
+
+  <div class="admin-sec" id="waLeaveBox" style="margin-top:8px;">
+    <h4>💬 WhatsApp ലീവ് റിക്വസ്റ്റ്</h4>
+    <div class="admin-row">
+      <input type="text" id="waLeaveDays" class="search-input" placeholder="ലീവ് തീയതികൾ (ഉദാ: 24, 25, 26)">
+    </div>
+    <div class="admin-row" style="margin-bottom:6px;">
+      <input type="text" id="waLeaveReason" class="search-input" placeholder="കാരണം (optional)">
+    </div>
+    <button type="button" class="btn-prim" id="sendWaLeaveBtn" style="width:100%;">WhatsApp-ൽ അയക്കുക</button>
+  </div>
+
+  
+  <div style="height:8px;"></div>
+  <div class="cal-7-grid" id="myMonthCalendar"></div>
+</div>
+
+<div class="modal-backdrop" id="categoryListModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-title" id="categoryModalTitle">വിവരങ്ങൾ</span>
+      <button type="button" class="btn-close" id="closeCategoryModal">✕</button>
+    </div>
+    <input type="text" id="categorySearchInput" class="search-input" placeholder="ഈ ലിസ്റ്റിൽ പേര് തിരയുക..." style="width:100%;margin-bottom:8px;">
+    <div class="table-card" id="categoryListBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="calModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-title" id="calModalTitle">December 2026 Calendar</span>
+      <button type="button" class="btn-close" id="closeCalModal">✕</button>
+    </div>
+    <div class="cal-7-grid" id="popupMonthGrid"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="adminModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-title">CSL DGR Admin Control (VIJIMON)</span>
+      <button type="button" class="btn-close" id="closeAdminModal">✕</button>
+    </div>
+
+    <div id="pinGate">
+      <div class="pin-display" id="pinDots">••••</div>
+      <div class="keypad">
+        <button type="button" class="key-btn" data-k="1">1</button>
+        <button type="button" class="key-btn" data-k="2">2</button>
+        <button type="button" class="key-btn" data-k="3">3</button>
+        <button type="button" class="key-btn" data-k="4">4</button>
+        <button type="button" class="key-btn" data-k="5">5</button>
+        <button type="button" class="key-btn" data-k="6">6</button>
+        <button type="button" class="key-btn" data-k="7">7</button>
+        <button type="button" class="key-btn" data-k="8">8</button>
+        <button type="button" class="key-btn" data-k="9">9</button>
+        <button type="button" class="key-btn clr" data-k="C">CLR</button>
+        <button type="button" class="key-btn" data-k="0">0</button>
+        <button type="button" class="key-btn ok" data-k="OK">OK</button>
+      </div>
+    </div>
+
+    <div id="adminDashboard" class="hidden">
+      <div class="admin-sec">
+        <h4>1. Quick Duty Edit (Day &amp; Staff)</h4>
+        <div class="admin-row">
+          <select id="quickEditDay" class="filter-select" title="Select Day"></select>
+          <select id="quickEditStaff" class="my-select" style="margin-bottom:0;flex:1;"></select>
+        </div>
+        <div class="admin-row" style="margin-top:4px;margin-bottom:0;">
+          <input type="text" id="quickEditVal" class="search-input" placeholder="e.g. Q3/C, L, OFF, ADD/SG. ISRF/4/C">
+          <button type="button" class="btn-prim" id="saveQuickEdit">Save</button>
+        </div>
+      </div>
+
+      <div class="admin-sec">
+        <h4>2. Monthly Roster Upload (.xlsx / .csv)</h4>
+        <div class="admin-row">
+          <input type="month" id="uploadMonthPick" class="filter-select" value="2027-01">
+          <input type="file" id="rosterFileInput" accept=".xlsx,.xls,.csv" style="font-size:11px;max-width:190px;">
+        </div>
+        <p class="hint-txt">Columns: SL No, NAME, 1..31 (matches DEC MASTER format)</p>
+      </div>
+
+      <div class="admin-sec">
+        <h4>3. Custom Logo & Backup</h4>
+        <div class="admin-row">
+          <input type="file" id="logoFileInput" accept="image/*" style="font-size:11px;max-width:195px;">
+          <button type="button" class="btn-sec" id="resetLogoBtn">Default Logo</button>
+        </div>
+        <div class="admin-row" style="margin-top:4px;">
+          <button type="button" class="btn-sec" id="exportJsonBtn">Export JSON</button>
+          <button type="button" class="btn-sec" id="resetRosterBtn" style="color:#b91c1c;">Reset Dec Data</button>
+        </div>
+
+        <div class="admin-row" style="margin-top:4px;">
+          <input type="text" id="adminWaNumberInput" class="search-input" placeholder="Admin WhatsApp (e.g. 919876543210)" style="font-size:11px;">
+          <button type="button" class="btn-sec" id="saveWaNumberBtn">Save WA</button>
+        </div>
+
+        
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="app-footer">VIJIMON K</footer>
+
+<script>
+const DEFAULT_ROSTER = [{"sl": 1, "name": "DESAPUTHRAN K", "days": {"1": "Q3/C", "2": "Q3/B", "3": "OFF", "4": "Q3/C", "5": "Q3/B", "6": "OFF", "7": "Q3/C", "8": "Q3/B", "9": "OFF", "10": "Q3/C", "11": "Q3/B", "12": "OFF", "13": "Q3/C", "14": "Q3/B", "15": "OFF", "16": "Q3/C", "17": "Q3/B", "18": "OFF", "19": "Q3/C", "20": "Q3/B", "21": "OFF", "22": "Q3/C", "23": "Q3/B", "24": "OFF", "25": "OFF", "26": "Q3/C", "27": "Q3/B", "28": "OFF", "29": "OFF", "30": "OFF", "31": "OFF"}}, {"sl": 2, "name": "SREEKUMAR P", "days": {"1": "Q3/B", "2": "OFF", "3": "Q3/C", "4": "Q3/B", "5": "OFF", "6": "Q3/C", "7": "Q3/B", "8": "OFF", "9": "Q3/C", "10": "Q3/B", "11": "OFF", "12": "Q3/C", "13": "Q3/B", "14": "OFF", "15": "Q3/C", "16": "Q3/B", "17": "OFF", "18": "Q3/C", "19": "Q3/B", "20": "OFF", "21": "Q3/C", "22": "Q3/B", "23": "OFF", "24": "OFF", "25": "OFF", "26": "OFF", "27": "OFF", "28": "Q3/C", "29": "Q3/B", "30": "OFF", "31": "Q3/C"}}, {"sl": 3, "name": "JAYAKUMAR TK", "days": {"1": "OFF", "2": "Q3/C", "3": "Q3/B", "4": "OFF", "5": "Q3/C", "6": "Q3/B", "7": "OFF", "8": "Q3/C", "9": "Q3/B", "10": "OFF", "11": "Q3/C", "12": "Q3/B", "13": "OFF", "14": "Q3/C", "15": "Q3/B", "16": "OFF", "17": "Q3/C", "18": "Q3/B", "19": "OFF", "20": "Q3/C", "21": "Q3/B", "22": "OFF", "23": "Q3/C", "24": "Q3/B", "25": "OFF", "26": "OFF", "27": "Q3/C", "28": "Q3/B", "29": "OFF", "30": "OFF", "31": "OFF"}}, {"sl": 4, "name": "SUDEVAN D", "days": {"1": "OFF", "2": "OFF", "3": "CP/STR/C", "4": "CP/STR/B", "5": "OFF", "6": "CP/STR/C", "7": "CP/STR/B", "8": "OFF", "9": "CP/STR/C", "10": "CP/STR/B", "11": "OFF", "12": "CP/STR/C", "13": "CP/STR/B", "14": "OFF", "15": "CP/STR/C", "16": "CP/STR/B", "17": "OFF", "18": "CP/STR/C", "19": "CP/STR/B", "20": "OFF", "21": "CP/STR/C", "22": "CP/STR/B", "23": "OFF", "24": "CP/STR/C", "25": "CP/STR/B", "26": "OFF", "27": "CP/STR/C", "28": "CP/STR/B", "29": "OFF", "30": "OFF", "31": "OFF"}}, {"sl": 5, "name": "ANIL KUMAR AG", "days": {"1": "CP/STR/C", "2": "CP/STR/B", "3": "OFF", "4": "CP/STR/C", "5": "CP/STR/B", "6": "OFF", "7": "CP/STR/C", "8": "CP/STR/B", "9": "OFF", "10": "CP/STR/C", "11": "CP/STR/B", "12": "OFF", "13": "CP/STR/C", "14": "CP/STR/B", "15": "OFF", "16": "CP/STR/C", "17": "CP/STR/B", "18": "OFF", "19": "CP/STR/C", "20": "CP/STR/B", "21": "OFF", "22": "CP/STR/C", "23": "CP/STR/B", "24": "OFF", "25": "CP/STR/C", "26": "CP/STR/B", "27": "OFF", "28": "OFF", "29": "OFF", "30": "OFF", "31": "OFF"}}, {"sl": 6, "name": "VINOD KUMAR S", "days": {"1": "OFF", "2": "CP/STR/C", "3": "CP/STR/B", "4": "OFF", "5": "CP/STR/C", "6": "CP/STR/B", "7": "OFF", "8": "CP/STR/C", "9": "CP/STR/B", "10": "OFF", "11": "CP/STR/C", "12": "CP/STR/B", "13": "OFF", "14": "CP/STR/C", "15": "CP/STR/B", "16": "OFF", "17": "CP/STR/C", "18": "CP/STR/B", "19": "OFF", "20": "CP/STR/C", "21": "CP/STR/B", "22": "OFF", "23": "CP/STR/C", "24": "CP/STR/B", "25": "OFF", "26": "CP/STR/C", "27": "CP/STR/B", "28": "OFF", "29": "OFF", "30": "OFF", "31": "OFF"}}, {"sl": 7, "name": "ROY PC", "days": {"1": "CP", "2": "CP", "3": "CP", "4": "CP", "5": "CP", "6": "OFF", "7": "CP", "8": "CP", "9": "CP", "10": "CP", "11": "CP", "12": "CP", "13": "OFF", "14": "CP", "15": "CP", "16": "CP", "17": "CP", "18": "CP", "19": "CP", "20": "OFF", "21": "CP", "22": "CP", "23": "CP", "24": "CP", "25": "OFF", "26": "CP", "27": "OFF", "28": "CP", "29": "CP", "30": "CP", "31": "CP"}}, {"sl": 8, "name": "MADHU MK", "days": {"1": "NG", "2": "NG", "3": "NG", "4": "NG", "5": "NG", "6": "OFF", "7": "L", "8": "NG", "9": "NG", "10": "NG", "11": "NG            BQ/C", "12": "OFF", "13": "OFF", "14": "NG", "15": "NG", "16": "NG", "17": "NG", "18": "NG", "19": "NG", "20": "OFF", "21": "NG", "22": "NG", "23": "NG", "24": "NG           NM/II/C", "25": "SNG/1", "26": "OFF", "27": "OFF", "28": "NG", "29": "NG", "30": "NG", "31": "NG"}}, {"sl": 9, "name": "AJEESH K", "days": {"1": "1                ADD/7", "2": "ADD/SG", "3": "OFF", "4": "OFF", "5": "L", "6": "ISRF/2/C", "7": "GH/E", "8": "GH/DF", "9": "CCTV/B", "10": "OFF", "11": "OFF", "12": "OFF", "13": "OFF", "14": "ASW/1/F", "15": "CCTV/B", "16": "ADD/SG.  ISRF/4/C", "17": "ADD/SG", "18": "OFF", "19": "L", "20": "ISRF/1/C", "21": "ADD/7", "22": "SPL/NDG/B", "23": "OFF", "24": "OFF", "25": "ISRF/5/C", "26": "PMP/B", "27": "L", "28": "NM/II/C", "29": "CCTV/B", "30": "SPL/NDG/B", "31": "L"}}, {"sl": 10, "name": "ALEX P THOMAS", "days": {"1": "1.                  SG/E", "2": "SG/DF", "3": "OFF", "4": "OFF", "5": "ISRF/5/C", "6": "ASW/1/E", "7": "ASW/1/DF", "8": "OFF", "9": "OFF", "10": "ISRF/3/C", "11": "AG/1/E", "12": "AG/1/DF", "13": "OFF", "14": "OFF", "15": "ISRF/2/C", "16": "CIVIL/E", "17": "CIVIL/DF", "18": "OFF", "19": "OFF", "20": "CCTV/C", "21": "NDG/II/E", "22": "NDG/II/DF", "23": "SPL/D", "24": "OFF", "25": "OFF", "26": "OFF", "27": "BQ/C", "28": "HN/II", "29": "NM/B", "30": "OFF", "31": "OFF"}}, {"sl": 11, "name": "ANANDAN K", "days": {"1": "1", "2": "OFF", "3": "ISRF/2/C", "4": "FQ/II/E", "5": "FQ/II/DF", "6": "OFF", "7": "OFF", "8": "GH/E", "9": "GH/DF", "10": "ADD/SG", "11": "OFF", "12": "OFF", "13": "ISRF/3/C", "14": "CIVIL/E", "15": "CIVIL/DF", "16": "OFF", "17": "OFF", "18": "AG/2/E", "19": "AG/2/DF", "20": "ISRF/5/B", "21": "OFF", "22": "OFF", "23": "PMP/C", "24": "NDG/1/E", "25": "NDG/1/DF", "26": "OFF", "27": "OFF", "28": "OFF", "29": "ISRF/4/C", "30": "SNG/2", "31": "NM/II/B"}}, {"sl": 12, "name": "ANIL KUMAR A", "days": {"1": "CCTV/C", "2": "SG/E", "3": "SG/DF", "4": "ISRF/4/B", "5": "OFF", "6": "NM/II/C", "7": "SNG/2", "8": "ADD/7", "9": "OFF", "10": "OFF", "11": "OFF", "12": "OFF", "13": "OFF", "14": "ASW/1/E", "15": "ASW/1/DF", "16": "ISRF/1/B", "17": "OFF", "18": "OFF", "19": "SPL/NDG/C", "20": "AG/1/E", "21": "AG/1/DF", "22": "OFF", "23": "OFF", "24": "OFF", "25": "SK/E", "26": "ISRF/2/B,   SK/F", "27": "BQ/B", "28": "CCTV/B", "29": "OFF", "30": "OFF", "31": "NM/II/C"}}, {"sl": 13, "name": "ANIL KUMAR C", "days": {"1": "BQ/B", "2": "OFF", "3": "OFF", "4": "SK/E", "5": "SK/DF", "6": "PMP/B", "7": "OFF", "8": "OFF", "9": "SPL/NDG/C", "10": "ADD/7", "11": "SPL/NDG/B", "12": "L", "13": "ISRF/1/C", "14": "HN/II", "15": "NM/B", "16": "ISRF/5/B", "17": "OFF", "18": "OFF", "19": "ISRF/2/C", "20": "ISRF/4/B", "21": "L", "22": "L", "23": "L", "24": "CSOV 166/E", "25": "NM/II/B", "26": "ISRF/1/B", "27": "OFF", "28": "OFF", "29": "ISRF/1/C", "30": "SG/E", "31": "CCTV/B"}}, {"sl": 14, "name": "ANIL KUMAR K", "days": {"1": "GH/E", "2": "GH/DF", "3": "ISRF/1/B", "4": "OFF", "5": "OFF", "6": "SPL/NDG/C", "7": "CSOV 166/E", "8": "SPL/NDG/B", "9": "PMP/B", "10": "OFF", "11": "OFF", "12": "L", "13": "OFF", "14": "BQ/C", "15": "FQ/E", "16": "FQ/DF", "17": "OFF", "18": "OFF", "19": "ISRF/1/C", "20": "ASW/3/E", "21": "ASW/3/DF", "22": "OFF", "23": "OFF", "24": "SNG/2", "25": "NM/B", "26": "CCTV/B", "27": "OFF", "28": "OFF", "29": "ISRF/2/C", "30": "HN/II", "31": "ISRF/3/B"}}, {"sl": 15, "name": "ARUN CHANDRAN R", "days": {"1": "OFF", "2": "CCTV/C", "3": "ASW/1/E", "4": "ASW/1/DF", "5": "OFF", "6": "OFF", "7": "ISRF/5/C", "8": "NDG/II/E", "9": "NDG/II/DF", "10": "OFF", "11": "OFF", "12": "ISRF/1/C", "13": "FQ/E", "14": "FQ/DF", "15": "OFF", "16": "OFF", "17": "PMP/C", "18": "SG/E", "19": "SG/DF", "20": "OFF", "21": "OFF", "22": "ISRF/2/C", "23": "SK/E", "24": "SK/DF", "25": "OFF", "26": "OFF", "27": "NM/C", "28": "SOV159/E", "29": "SOV159/DF", "30": "OFF", "31": "OFF"}}, {"sl": 16, "name": "ARUN K NAIR", "days": {"1": "1.              ASW/3/DF", "2": "OFF", "3": "OFF", "4": "OFF", "5": "SK/E", "6": "CSOV166/D.   CCTV/C", "7": "HN/1", "8": "OFF", "9": "OFF", "10": "SG/E", "11": "SG/DF", "12": "FQ/E", "13": "FQ/DF", "14": "ADD/4", "15": "OFF", "16": "OFF", "17": "ISRF/2/C", "18": "SOV 159/E", "19": "SOV 159/DF", "20": "OFF", "21": "OFF", "22": "OFF", "23": "AG/1/E", "24": "AG/1/DF", "25": "OFF", "26": "OFF", "27": "NDG/II/E", "28": "NDG/II/DF", "29": "OFF", "30": "OFF", "31": "NM/C"}}, {"sl": 17, "name": "ARUN RAJ R", "days": {"1": "NM/C", "2": "CSOV166/E", "3": "SPL/NDG/B", "4": "ADD/4", "5": "OFF", "6": "OFF", "7": "SPL/NDG/C", "8": "SOV 159/E", "9": "SOV159/DF", "10": "OFF", "11": "OFF", "12": "OFF", "13": "FQ/II/E", "14": "FQ/II/DF", "15": "HN/1", "16": "OFF", "17": "OFF", "18": "NM/II/C", "19": "GH/E", "20": "GH/DF", "21": "ISRF/1/B", "22": "OFF", "23": "OFF", "24": "ASW/1/E", "25": "ASW/1/DF", "26": "NDG/II/E", "27": "NM/II/B", "28": "OFF", "29": "OFF", "30": "ASW/3/F", "31": "DC/2/E"}}, {"sl": 18, "name": "BABU D", "days": {"1": "ISRF/1/B", "2": "SPL/D", "3": "OFF", "4": "OFF", "5": "HN/II", "6": "NM/B", "7": "SNG/1", "8": "OFF", "9": "OFF", "10": "CCTV/C", "11": "SK/E", "12": "SK/DF", "13": "OFF", "14": "OFF", "15": "CSOV 166/E", "16": "NM/II/B", "17": "CCTV/B", "18": "ISRF/3/B", "19": "OFF", "20": "OFF", "21": "PMP/C", "22": "SOV 159/E", "23": "SOV 159/DF", "24": "ADD/SG", "25": "OFF", "26": "OFF", "27": "ISRF/3/C", "28": "SG/E", "29": "SG/DF", "30": "CSOV166/D", "31": "OFF"}}, {"sl": 19, "name": "BABU K", "days": {"1": "OFF", "2": "OFF", "3": "OFF", "4": "SNG/2", "5": "NM/II/B", "6": "RD/E", "7": "RD/DF", "8": "OFF", "9": "L", "10": "L", "11": "SPL/NDG/C", "12": "ASW/3/E", "13": "ASW/3/DF", "14": "SPL/D", "15": "OFF", "16": "OFF", "17": "BQ/C", "18": "GH/E", "19": "GH/DF", "20": "SPL/NDG/B", "21": "OFF", "22": "OFF", "23": "AG/2/E", "24": "AG/2/DF", "25": "NDG/1/E", "26": "NDG/1/DF", "27": "OFF", "28": "OFF", "29": "SPL/NDG/C", "30": "CIVIL/E", "31": "BQ/B"}}, {"sl": 20, "name": "BINOD S", "days": {"1": "OFF", "2": "ISRF/4/C", "3": "DC/2/E", "4": "DC/2/DF", "5": "CSOV166/D", "6": "OFF", "7": "PMP/C", "8": "AG/2/E", "9": "AG/2/DF", "10": "OFF", "11": "OFF", "12": "SG/E", "13": "SG/DF", "14": "ISRF/3/B", "15": "OFF", "16": "OFF", "17": "ISRF/1/C", "18": "RD/E", "19": "RD/DF", "20": "OFF", "21": "OFF", "22": "GH/E", "23": "GH/DF", "24": "ISRF/5/B", "25": "L", "26": "L", "27": "L", "28": "L", "29": "NM/C", "30": "BQ/B", "31": "SG/D"}}, {"sl": 21, "name": "BINU G KRISHNAN", "days": {"1": "OFF", "2": "BQ/C", "3": "FQ/E", "4": "FQ/DF", "5": "ISRF/4/B", "6": "OFF", "7": "OFF", "8": "PMP/C", "9": "SOV 159/E", "10": "SOV 159/DF", "11": "OFF", "12": "OFF", "13": "OFF", "14": "OFF", "15": "RD/E", "16": "RD/DF", "17": "ASW/3/E", "18": "ASW/3/DF", "19": "OFF", "20": "OFF", "21": "NM/C", "22": "ASW/1/E", "23": "ASW/1/D,CCTV/C", "24": "SPL/D", "25": "OFF", "26": "OFF", "27": "CSOV 166/E", "28": "ISRF/5/B", "29": "ISRF/2/B", "30": "OFF", "31": "SG/E"}}, {"sl": 22, "name": "BRILLANT MV", "days": {"1": "ADD/4", "2": "ISRF/3/B", "3": "L", "4": "OFF", "5": "ISRF/3/C", "6": "FQ/II/E", "7": "FQ/II/DF", "8": "ISRF/5/B", "9": "OFF", "10": "OFF", "11": "SNG/2", "12": "NM/II/B", "13": "GH/E", "14": "GH/DF", "15": "PMP/B", "16": "OFF", "17": "OFF", "18": "ISRF/4/C", "19": "SG/E", "20": "SG/DF", "21": "CCTV/B", "22": "L", "23": "L", "24": "L", "25": "L", "26": "CSOV166/E", "27": "NDG/1/E", "28": "NDG/1/DF", "29": "ADD/SG", "30": "OFF", "31": "OFF"}}, {"sl": 23, "name": "CHANDRASEKHARAN", "days": {"1": "OFF", "2": "OFF", "3": "SOV 159/E", "4": "SOV 159/DF", "5": "ADD/7", "6": "OFF", "7": "OFF", "8": "ISRF/4/C", "9": "RD/E", "10": "RD/DF", "11": "OFF", "12": "OFF", "13": "ASW/3/E", "14": "ASW/3/DF", "15": "ADD/4", "16": "SPL/NDG/B", "17": "OFF", "18": "OFF", "19": "ISRF/5/C", "20": "SG/E", "21": "SG/DF", "22": "HN/1", "23": "OFF", "24": "OFF", "25": "L", "26": "OFF", "27": "NM/II/C", "28": "CIVIL/E", "29": "CIVIL/DF", "30": "ADD/SG", "31": "SK/E"}}, {"sl": 24, "name": "DANIEL P", "days": {"1": "FQ/II/DF", "2": "BQ/B", "3": "OFF", "4": "OFF", "5": "ISRF/1/C", "6": "GH/E", "7": "GH/DF", "8": "OFF", "9": "OFF", "10": "SNG/2", "11": "NM/II/B", "12": "SNG/1", "13": "OFF", "14": "OFF", "15": "CCTV/C", "16": "SOV159/E", "17": "SOV159/DF", "18": "OFF", "19": "OFF", "20": "NM/II/C", "21": "NDG/1/E", "22": "NDG/1/DF", "23": "ADD/4", "24": "OFF", "25": "L", "26": "L", "27": "OFF", "28": "AG/2/E", "29": "AG/2/DF", "30": "FQ/E", "31": "FQ/D"}}, {"sl": 25, "name": "DEEKSHITH D", "days": {"1": "OFF", "2": "OFF", "3": "HN/II", "4": "PMP/B", "5": "BQ/B", "6": "OFF", "7": "OFF", "8": "ISRF/1/C", "9": "ISRF/2/B", "10": "GH/DF", "11": "OFF", "12": "OFF", "13": "OFF", "14": "ISRF/2/C", "15": "SOV 159/E", "16": "SOV159/DF", "17": "ISRF/5/B", "18": "ADD/SG", "19": "OFF", "20": "OFF", "21": "BQ/C", "22": "NDG/II/E", "23": "NDG/II/DF", "24": "ISRF/4/B", "25": "OFF", "26": "SNG/2", "27": "NM/B", "28": "AG/2/DF", "29": "OFF", "30": "OFF", "31": "SOV159/E"}}, {"sl": 26, "name": "DEVARAJAN KK", "days": {"1": "OFF", "2": "OFF", "3": "NM/C", "4": "GH/E", "5": "GH/DF", "6": "OFF", "7": "L", "8": "OFF", "9": "PMP/C", "10": "ASW/1/E", "11": "ASW/1/DF", "12": "CSOV 166/D", "13": "OFF", "14": "L", "15": "L", "16": "L", "17": "ISRF/5/C", "18": "CIVIL/E", "19": "CIVIL/DF", "20": "OFF", "21": "OFF", "22": "ISRF/4/C", "23": "RD/E", "24": "RD/DF", "25": "SPL/NDG/B,NDG/II/F", "26": "OFF", "27": "OFF", "28": "SPL/NDG/C", "29": "NDG/1/E", "30": "NDG/1/DF", "31": "AG/1/E"}}, {"sl": 27, "name": "GEORGE UMMAN", "days": {"1": "ISRF/1/C", "2": "CIVIL/E", "3": "CIVIL/DF", "4": "OFF", "5": "OFF", "6": "SG/E", "7": "SG/DF", "8": "PMP/B", "9": "OFF", "10": "OFF", "11": "NM/II/C", "12": "DC/2/E", "13": "DC/2/DF", "14": "OFF", "15": "OFF", "16": "NDG/II/E", "17": "NDG/II/DF", "18": "CCTV/B", "19": "OFF", "20": "ISRF/5/C", "21": "AG/2/E", "22": "AG/2/DF", "23": "L", "24": "L", "25": "L", "26": "L", "27": "OFF", "28": "ASW/1/E", "29": "ASW/1/DF", "30": "ISRF/3/B", "31": "L"}}, {"sl": 28, "name": "GOPAKUMAR G", "days": {"1": "GH/F", "2": "SNG/2", "3": "NM/II/B", "4": "ISRF/1/B", "5": "HN/1", "6": "OFF", "7": "OFF", "8": "SPL/NDG/C", "9": "FQ/E", "10": "FQ/DF", "11": "HN/1 ISRF/3/C", "12": "OFF", "13": "L", "14": "L", "15": "OFF", "16": "CCTV/C", "17": "CIVIL/E", "18": "CIVIL/DF", "19": "ADD/SG", "20": "OFF", "21": "OFF", "22": "ISRF/5/C", "23": "SNG/1.    HN/II", "24": "ISRF/3/B", "25": "L", "26": "L", "27": "OFF", "28": "OFF", "29": "FQ/II/E", "30": "FQ/II/DF", "31": "SNG/1"}}, {"sl": 29, "name": "HARISH S", "days": {"1": "CSOV 166/D", "2": "L", "3": "L", "4": "L", "5": "L", "6": "L", "7": "ISRF/3/C", "8": "SK/E", "9": "SK/DF", "10": "SNG/1    ISRF/4/C", "11": "OFF", "12": "OFF", "13": "NM/II/C", "14": "AG/2/E", "15": "AG/2/DF", "16": "OFF", "17": "OFF", "18": "CCTV/C", "19": "NDG/1/E", "20": "NDG/1/DF", "21": "SPL/D", "22": "OFF", "23": "BQ/C", "24": "GH/E", "25": "GH/DF", "26": "L", "27": "L", "28": "ISRF/1/C", "29": "SPL/NDG/B", "30": "ISRF/2/B", "31": "L"}}, {"sl": 30, "name": "JAYAKRISHNAN KC", "days": {"1": "1.               GH/D", "2": "OFF", "3": "NM/II/C", "4": "ASW/1/E", "5": "ASW/1/DF", "6": "OFF", "7": "L", "8": "L", "9": "L", "10": "L", "11": "ISRF/2/C", "12": "GH/E", "13": "GH/DF", "14": "ISRF/5/B", "15": "OFF", "16": "OFF", "17": "OFF", "18": "FQ/E", "19": "FQ/DF", "20": "DC/2/E", "21": "DC/2/DF", "22": "OFF", "23": "OFF", "24": "CCTV/C", "25": "BQ/B", "26": "ISRF/3/B", "27": "OFF", "28": "OFF", "29": "CIVIL/E", "30": "CIVIL/DF", "31": "PMP/B"}}, {"sl": 31, "name": "JAYAKRISHNAN VK", "days": {"1": "NDG/1/DF", "2": "HN/1", "3": "OFF", "4": "OFF", "5": "BQ/C", "6": "AG/2/E", "7": "AG/2/DF", "8": "OFF", "9": "OFF", "10": "NM/C", "11": "ASW/1/E", "12": "ASW/1/D", "13": "ISRF/4/B", "14": "SNG/1", "15": "OFF", "16": "OFF", "17": "SPL/NDG/C", "18": "SK/E", "19": "SK/DF", "20": "OFF", "21": "OFF", "22": "CSOV 166/E", "23": "CIVIL/E", "24": "CIVIL/DF", "25": "CSOV 166/D", "26": "OFF", "27": "OFF", "28": "OFF", "29": "FQ/E", "30": "FQ/DF", "31": "NDG/1/E"}}, {"sl": 32, "name": "JAYAKUMAR K", "days": {"1": "OFF", "2": "OFF", "3": "OFF", "4": "CCTV/C", "5": "CIVIL/E", "6": "CIVIL/DF", "7": "ISRF/2/B", "8": "OFF", "9": "OFF", "10": "HN/II", "11": "NM/B", "12": "PMP/B", "13": "OFF", "14": "OFF", "15": "OFF", "16": "SG/E", "17": "SG/DF", "18": "ISRF/4/B", "19": "OFF", "20": "OFF", "21": "SOV 159/E", "22": "SOV 159/DF", "23": "NDG/II/E", "24": "NDG/II/DF", "25": "ISRF/1/B", "26": "OFF", "27": "OFF", "28": "NM/C", "29": "ASW/3/E", "30": "ASW/3/D.   PMP/C", "31": "OFF"}}, {"sl": 33, "name": "JAYESHKUMAR PS", "days": {"1": "NDG/II/DF", "2": "OFF", "3": "OFF", "4": "PMP/C", "5": "GH/E", "6": "GH/DF", "7": "OFF", "8": "OFF", "9": "NM/II/C", "10": "AG/1/E", "11": "AG/1/DF", "12": "OFF", "13": "OFF", "14": "CCTV/C", "15": "CIVIL/E", "16": "CIVIL/DF", "17": "OFF", "18": "OFF", "19": "BQ/C", "20": "FQ/II/E", "21": "FQ/II/DF", "22": "OFF", "23": "OFF", "24": "ISRF/1/C", "25": "RD/E", "26": "RD/DF", "27": "ISRF/5/B", "28": "ADD/4", "29": "OFF", "30": "L", "31": "L"}}, {"sl": 34, "name": "JIJI XAVIER", "days": {"1": "ASW/3/E", "2": "ASW/3/DF", "3": "CCTV/B", "4": "OFF", "5": "OFF", "6": "ISRF/3/C", "7": "NDG/II/E", "8": "NDG/II/DF", "9": "SPL/D", "10": "OFF", "11": "FQ/E", "12": "FQ/DF", "13": "ISRF/2/B", "14": "OFF", "15": "OFF", "16": "ISRF/5/C", "17": "AG/2/E", "18": "AG/2/DF", "19": "OFF", "20": "OFF", "21": "HN/II", "22": "NM/B", "23": "NDG/1/D", "24": "L", "25": "L", "26": "L", "27": "SPL/NDG/C", "28": "DC/2/E", "29": "DC/2/DF", "30": "OFF", "31": "OFF"}}, {"sl": 35, "name": "JOHNICHAN KO", "days": {"1": "1.         ISRF/5/B", "2": "OFF", "3": "CIVIL/E", "4": "CIVIL/DF", "5": "ISRF/2/B", "6": "OFF", "7": "OFF", "8": "L", "9": "DC/2/E", "10": "DC/2/DF", "11": "SPL/D", "12": "OFF", "13": "OFF", "14": "NDG/1/E", "15": "NDG/1/DF", "16": "ISRF/3/B", "17": "OFF", "18": "OFF", "19": "SNG/2", "20": "NM/II/B", "21": "PMP/B", "22": "ISRF/4/B", "23": "L", "24": "L", "25": "L", "26": "L", "27": "AG/1/E", "28": "AG/1/DF", "29": "ADD/4", "30": "OFF", "31": "SPL/NDG/C"}}, {"sl": 36, "name": "JOSEPH KURIAKOSE", "days": {"1": "NM/II/C", "2": "AG/2/E", "3": "AG/2/DF", "4": "OFF", "5": "OFF", "6": "NDG/1/E", "7": "NDG/1/DF", "8": "ISRF/1/B", "9": "OFF", "10": "OFF", "11": "CCTV/C", "12": "FQ/II/E", "13": "FQ/II/DF", "14": "OFF", "15": "OFF", "16": "DC/2/E", "17": "DC/2/DF", "18": "ADD/7", "19": "OFF", "20": "OFF", "21": "ISRF/3/C", "22": "ISRF/5/B", "23": "L", "24": "L", "25": "L", "26": "L", "27": "ISRF/2/C", "28": "ASW/3/E", "29": "ASW/3/DF", "30": "ADD/4", "31": "OFF"}}, {"sl": 37, "name": "JOY K", "days": {"1": "FQ/E", "2": "FQ/DF", "3": "OFF", "4": "OFF", "5": "SNG/2", "6": "NM/II/B", "7": "BQ/B", "8": "ISRF/3/B", "9": "OFF", "10": "OFF", "11": "PMP/C", "12": "CIVIL/E", "13": "CIVIL/DF", "14": "ADD/7", "15": "OFF", "16": "OFF", "17": "CSOV 166/E", "18": "PMP/B", "19": "ISRF/2/B", "20": "L", "21": "OFF", "22": "L", "23": "ISRF/4/C", "24": "SPL/NDG/B", "25": "L", "26": "OFF", "27": "CCTV/C", "28": "RD/E", "29": "RD/DF", "30": "ISRF/5/B", "31": "L"}}, {"sl": 38, "name": "JYOTHISH KUMAR G", "days": {"1": "SPL/NDG/B", "2": "OFF", "3": "OFF", "4": "ISRF/1/C", "5": "AG/1/E", "6": "AG/1/DF", "7": "OFF", "8": "OFF", "9": "SNG/2", "10": "NM/II/B", "11": "ISRF/5/B", "12": "L", "13": "OFF", "14": "OFF", "15": "ISRF/4/C", "16": "FQ/E", "17": "FQ/DF", "18": "L", "19": "L", "20": "OFF", "21": "RD/E", "22": "RD/DF", "23": "ASW/1/E", "24": "ASW/1/DF", "25": "OFF", "26": "BQ/C", "27": "AG/2/E", "28": "PMP/B", "29": "L", "30": "ISRF/2/C", "31": "GH/E"}}, {"sl": 39, "name": "KALESH P", "days": {"1": "1", "2": "OFF", "3": "OFF", "4": "NDG/II/F", "5": "RD/E", "6": "RD/DF", "7": "OFF", "8": "OFF", "9": "BQ/C", "10": "NDG/II/E", "11": "NDG/II/DF", "12": "ISRF/3/B", "13": "OFF", "14": "OFF", "15": "ISRF/1/C", "16": "AG/1/E", "17": "AG/1/DF", "18": "ADD/4", "19": "OFF", "20": "OFF", "21": "L", "22": "ISRF/3/C", "23": "SNG/2", "24": "NM/II/B", "25": "L", "26": "ISRF/4/C", "27": "ASW/3/E", "28": "ASW/3/DF", "29": "ISRF/1/B", "30": "OFF", "31": "L"}}, {"sl": 40, "name": "KR PRAKASHAN", "days": {"1": "DC/2/E", "2": "DC/2/DF", "3": "HN/1", "4": "OFF", "5": "OFF", "6": "OFF", "7": "FQ/II/E", "8": "FQ/II/DF", "9": "ISRF/3/B", "10": "OFF", "11": "OFF", "12": "SPL/NDG/C", "13": "AG/1/E", "14": "AG/1/DF", "15": "SPL/NDG/B", "16": "OFF", "17": "OFF", "18": "PMP/C", "19": "NDG/II/E", "20": "NDG/II/DF", "21": "OFF", "22": "OFF", "23": "NM/C", "24": "HN/II", "25": "ISRF/2/B,CIVIL/F", "26": "OFF", "27": "OFF", "28": "FQ/E", "29": "FQ/DF", "30": "OFF", "31": "OFF"}}, {"sl": 41, "name": "KUNJUMON VC", "days": {"1": "OFF", "2": "ISRF/3/C", "3": "AG/1/E", "4": "AG/1/DF", "5": "OFF", "6": "OFF", "7": "FQ/E", "8": "FQ/D, ISRF/2/C", "9": "OFF", "10": "OFF", "11": "OFF", "12": "BQ/C", "13": "CIVIL/E", "14": "CIVIL/DF", "15": "OFF", "16": "OFF", "17": "ASW/1/E", "18": "ASW/1/DF", "19": "SPL/NDG/B", "20": "OFF", "21": "SPL/NDG/C", "22": "HN/II", "23": "NM/B", "24": "L", "25": "L", "26": "L", "27": "OFF", "28": "NDG/1/E", "29": "NDG/1/DF", "30": "ADD/7", "31": "ISRF/2/B"}}, {"sl": 42, "name": "LATHESH S", "days": {"1": "1              SNG/1", "2": "OFF", "3": "OFF", "4": "SOV 159/E", "5": "SOV159/DF", "6": "CCTV/B", "7": "NG", "8": "OFF", "9": "OFF", "10": "NM/II/C", "11": "FQ/II/E", "12": "FQ/II/DF", "13": "OFF", "14": "OFF", "15": "OFF", "16": "HN/II", "17": "ISRF/3/B", "18": "BQ/B", "19": "CSOV166/D", "20": "OFF", "21": "OFF", "22": "PMP/C", "23": "SG/E", "24": "SG/DF", "25": "OFF", "26": "ISRF/5/C", "27": "SK/E", "28": "SK/DF", "29": "CSOV166/D", "30": "OFF", "31": "OFF"}}, {"sl": 43, "name": "LINEESH S PILLAI", "days": {"1": "1       NM/B", "2": "OFF", "3": "OFF", "4": "CIVIL/E", "5": "CIVIL/DF", "6": "ISRF/2/B", "7": "OFF", "8": "OFF", "9": "ISRF/5/C", "10": "NDG/1/E", "11": "NDG/1/DF", "12": "BQ/B", "13": "OFF", "14": "OFF", "15": "PMP/C", "16": "SK/E", "17": "SK/D, ISRF/3/C", "18": "OFF", "19": "OFF", "20": "NM/C", "21": "GH/E", "22": "GH/DF", "23": "OFF", "24": "OFF", "25": "Q3/C", "26": "Q3/B", "27": "OFF", "28": "OFF", "29": "OFF", "30": "OFF", "31": "BQ/C"}}, {"sl": 44, "name": "MANEESH KUMAR S", "days": {"1": "SG/DF", "2": "CSOV166/D", "3": "OFF", "4": "OFF", "5": "ASW/3/E", "6": "ASW/3/DF", "7": "ADD/SG", "8": "OFF", "9": "OFF", "10": "ISRF/5/C", "11": "NDG/1/E", "12": "NDG/1/DF", "13": "PMP/B", "14": "OFF", "15": "HN/II", "16": "NM/B", "17": "ISRF/4/B", "18": "HN/1", "19": "OFF", "20": "OFF", "21": "ISRF/1/C", "22": "SNG/1", "23": "L", "24": "L", "25": "L", "26": "DC/2/E", "27": "DC/2/DF", "28": "NM/II/B", "29": "OFF", "30": "ISRF/4/C", "31": "FQ/E"}}, {"sl": 45, "name": "MANOJ KUMAR S", "days": {"1": "OFF", "2": "PMP/C", "3": "ISRF/2/B", "4": "L", "5": "L", "6": "L", "7": "ISRF/2/C", "8": "FQ/II/E", "9": "FQ/II/DF", "10": "HN/1", "11": "OFF", "12": "ISRF/4/C", "13": "SOV 159/E", "14": "SOV 159/DF", "15": "ISRF/5/B", "16": "OFF", "17": "OFF", "18": "SNG/2", "19": "NM/II/B", "20": "ISRF/3/B", "21": "OFF", "22": "OFF", "23": "ASW/1/F", "24": "CIVIL/E", "25": "CIVIL/D,SPL/NDG/C", "26": "OFF", "27": "OFF", "28": "BQ/C", "29": "ISRF/3/B", "30": "ISRF/1/B", "31": "OFF"}}, {"sl": 46, "name": "MANOJ S", "days": {"1": "NDG/II/E", "2": "NDG/II/D", "3": "OFF", "4": "OFF", "5": "DC/2/E", "6": "DC/2/DF", "7": "ISRF/3/B", "8": "OFF", "9": "OFF", "10": "ISRF/2/C", "11": "RD/E", "12": "RD/DF", "13": "CCTV/B", "14": "OFF", "15": "OFF", "16": "ASW/1/E", "17": "ASW/1/DF", "18": "NM/B", "19": "OFF", "20": "OFF", "21": "CCTV/C", "22": "CIVIL/E", "23": "CIVIL/DF", "24": "HN/1", "25": "OFF", "26": "ISRF/3/C", "27": "ISRF/4/B", "28": "SPL/NDG/B", "29": "L", "30": "L", "31": "L"}}, {"sl": 47, "name": "MANU V", "days": {"1": "AG/2/DF", "2": "ADD/7", "3": "SPL/D", "4": "OFF", "5": "OFF", "6": "OFF", "7": "ASW/1/E", "8": "ASW/1/DF", "9": "ADD/SG.  NDG/II/E", "10": "OFF", "11": "OFF", "12": "NDG/1/E", "13": "NDG/1/DF", "14": "FQ/E", "15": "FQ/DF", "16": "OFF", "17": "OFF", "18": "NM/C", "19": "CIVIL/E", "20": "CIVIL/DF", "21": "HN/1", "22": "OFF", "23": "OFF", "24": "OFF", "25": "DC/2/E", "26": "DC/2/DF", "27": "CSOV166/D", "28": "OFF", "29": "OFF", "30": "ISRF/1/C", "31": "ADD/SG"}}, {"sl": 48, "name": "MD NOUSHAD", "days": {"1": "L", "2": "SPL/NDG/C", "3": "ADD/4", "4": "L", "5": "PMP/C", "6": "ISRF/1/B", "7": "L", "8": "L", "9": "L", "10": "OFF", "11": "L", "12": "SK/E", "13": "SK/D   SPL/NDG/C", "14": "CCTV/B", "15": "L", "16": "BQ/C", "17": "SNG/1 HN/II", "18": "L", "19": "NM/C", "20": "BQ/B", "21": "ISRF/5/B", "22": "L", "23": "ISRF/1/C", "24": "ISRF/2/B", "25": "L", "26": "AG/2/E", "27": "AG/2/DF", "28": "ADD/SG/PMP/C", "29": "L", "30": "OFF", "31": "L"}}, {"sl": 49, "name": "MOHANAKUMAR VS", "days": {"1": "OFF", "2": "OFF", "3": "SPL/NDG/C", "4": "RD/E", "5": "RD/DF", "6": "OFF", "7": "OFF", "8": "ISRF/5/C", "9": "ASW/3/E", "10": "ASW/3/DF", "11": "OFF", "12": "OFF", "13": "CCTV/C", "14": "GH/E", "15": "GH/DF", "16": "SNG/1", "17": "OFF", "18": "OFF", "19": "NM/II/C", "20": "FQ/E", "21": "FQ/DF", "22": "ISRF/3/B", "23": "OFF", "24": "OFF", "25": "SOV 159/E", "26": "SOV 159/DF", "27": "CCTV/B", "28": "OFF", "29": "OFF", "30": "ISRF/3/C", "31": "FQ/II/E"}}, {"sl": 50, "name": "MONCY M", "days": {"1": "FQ/DF", "2": "OFF", "3": "OFF", "4": "NDG/1/E", "5": "NDG/1/DF", "6": "ISRF/3/B", "7": "ADD/7", "8": "OFF", "9": "OFF", "10": "SPL/NDG/C", "11": "CIVIL/E", "12": "CIVIL/DF", "13": "OFF", "14": "OFF", "15": "AG/2/E", "16": "AG/2/DF", "17": "PMP/B", "18": "OFF", "19": "OFF", "20": "OFF", "21": "NM/II/C", "22": "ASW/3/E", "23": "ASW/3/DF", "24": "OFF", "25": "OFF", "26": "NM/C", "27": "RD/E", "28": "RD/DF", "29": "OFF", "30": "OFF", "31": "NDG/II/E"}}, {"sl": 51, "name": "NAJUMUDHIN", "days": {"1": "OFF", "2": "OFF", "3": "ISRF/3/C", "4": "FQ/E", "5": "FQ/DF", "6": "OFF", "7": "OFF", "8": "SNG/2", "9": "NM/II/B", "10": "ISRF/1/B", "11": "BQ/B", "12": "OFF", "13": "OFF", "14": "NDG/II/E", "15": "NDG/II/DF", "16": "ADD/7", "17": "OFF", "18": "OFF", "19": "OFF", "20": "PMP/C", "21": "ASW/1/E", "22": "ASW/1/DF", "23": "ISRF/4/B", "24": "OFF", "25": "OFF", "26": "CCTV/C", "27": "DC/2/E", "28": "DC/2/D,ISRF/4/C", "29": "PMP/B", "30": "OFF", "31": "L"}}, {"sl": 52, "name": "OMANAKUTTAN PILLAI", "days": {"1": "RD/D", "2": "OFF", "3": "ISRF/5/C", "4": "CSOV 166/E", "5": "PMP/B", "6": "L", "7": "L", "8": "OFF", "9": "ISRF/4/C", "10": "GH/E", "11": "GH/DF", "12": "L", "13": "OFF", "14": "NM/II/C", "15": "NDG/II/E", "16": "NDG/II/DF", "17": "OFF", "18": "OFF", "19": "CCTV/C", "20": "AG/2/E", "21": "AG/2/DF", "22": "OFF", "23": "OFF", "24": "BQ/C", "25": "FQ/II/E", "26": "FQ/II/DF", "27": "OFF", "28": "OFF", "29": "SG/E", "30": "SG/DF", "31": "ADD/7"}}, {"sl": 53, "name": "PAVEN KUMAR P", "days": {"1": "OFF", "2": "OFF", "3": "OFF", "4": "HN/II", "5": "CCTV/B", "6": "ISRF/4/B", "7": "OFF", "8": "OFF", "9": "ISRF/2/C", "10": "NDG/II/D.  SOV 159/E", "11": "SOV 159/DF", "12": "OFF", "13": "OFF", "14": "CSOV 166/E", "15": "BQ/B", "16": "ISRF/2/B", "17": "OFF", "18": "OFF", "19": "ISRF/3/C", "20": "GH/E", "21": "GH/DF", "22": "ADD/SG", "23": "OFF", "24": "OFF", "25": "BQ/C", "26": "AG/2/DF", "27": "SPL/NDG/B", "28": "NM/B", "29": "OFF", "30": "SK/E", "31": "SK/D"}}, {"sl": 54, "name": "PRABHAKARAN NAIR", "days": {"1": "DC/2/DF", "2": "ISRF/4/B", "3": "OFF", "4": "OFF", "5": "ISRF/4/C", "6": "BQ/B", "7": "SPL/NDG/B", "8": "NM/II/B", "9": "OFF", "10": "L", "11": "OFF", "12": "AG/1/E", "13": "AG/1/DF", "14": "HN/1", "15": "OFF", "16": "OFF", "17": "OFF", "18": "FQ/II/E", "19": "FQ/II/DF", "20": "NDG/1/E", "21": "NDG/1/DF", "22": "OFF", "23": "OFF", "24": "NM/C", "25": "SG/E", "26": "SG/DF", "27": "OFF", "28": "OFF", "29": "PMP/C", "30": "ASW/1/E", "31": "ASW/1/D"}}, {"sl": 55, "name": "PRADEEP B", "days": {"1": "ISRF/3/C", "2": "FQ/E", "3": "FQ/DF", "4": "SPL/D", "5": "OFF", "6": "OFF", "7": "BQ/C", "8": "SG/E", "9": "SG/DF", "10": "OFF", "11": "OFF", "12": "SNG/2", "13": "NM/II/B", "14": "BQ/B", "15": "CSOV166/D", "16": "OFF", "17": "OFF", "18": "FQ/F", "19": "AG/1/E", "20": "AG/1/DF", "21": "ISRF/3/B", "22": "OFF", "23": "OFF", "24": "SOV 159/E", "25": "SOV 159/DF", "26": "NDG/1/E", "27": "NDG/1/DF", "28": "OFF", "29": "OFF", "30": "OFF", "31": "CSOV166/E"}}, {"sl": 56, "name": "PRADEEP C", "days": {"1": "1               ISRF/3/B", "2": "OFF", "3": "ISRF/4/C", "4": "NDG/II/E", "5": "NDG/II/DF", "6": "OFF", "7": "OFF", "8": "HN/II", "9": "NM/B", "10": "ISRF/2/B", "11": "PMP/B", "12": "L", "13": "L", "14": "OFF", "15": "OFF", "16": "ISRF/3/C", "17": "RD/E", "18": "RD/DF", "19": "ISRF/1/B", "20": "OFF", "21": "OFF", "22": "OFF", "23": "ISRF/5/C", "24": "SG/E", "25": "SG/D ISRF/1/C", "26": "OFF", "27": "OFF", "28": "CSOV 166/E", "29": "ADD/7", "30": "ISRF/4/B", "31": "OFF"}}, {"sl": 57, "name": "PRADEEP KUMAR V", "days": {"1": "L", "2": "L", "3": "L", "4": "L", "5": "AG/2/E", "6": "AG/2/DF", "7": "ISRF/1/B", "8": "ISRF/2/B", "9": "OFF", "10": "OFF", "11": "ISRF/5/C", "12": "RD/E", "13": "ISRF/1/B. RD/F", "14": "PMP/B", "15": "OFF", "16": "OFF", "17": "SNG/2", "18": "NM/II/B", "19": "ISRF/3/B", "20": "OFF", "21": "OFF", "22": "BQ/C", "23": "FQ/II/E", "24": "FQ/II/DF", "25": "OFF", "26": "ISRF/2/C", "27": "ASW/1/E", "28": "ASW/1/DF", "29": "OFF", "30": "OFF", "31": "ISRF/1/C"}}, {"sl": 58, "name": "PRADEEP R", "days": {"1": "AG/1/DF", "2": "ISRF/5/B", "3": "OFF", "4": "OFF", "5": "L", "6": "L", "7": "SG/E", "8": "SG/DF", "9": "HN/1", "10": "OFF", "11": "HN/II", "12": "SPL/NDG/B", "13": "CSOV 166/D", "14": "OFF", "15": "OFF", "16": "OFF", "17": "NM/C", "18": "DC/2/E", "19": "DC/2/DF", "20": "OFF", "21": "OFF", "22": "FQ/II/E", "23": "FQ/II/DF", "24": "SK/E", "25": "SK/DF", "26": "BQ/B", "27": "OFF", "28": "DC/2/F", "29": "AG/2/E", "30": "AG/2/DF", "31": "OFF"}}, {"sl": 59, "name": "PRADEEPKUMAR M", "days": {"1": "AG/1/E", "2": "AG/1/DF", "3": "OFF", "4": "OFF", "5": "NM/C", "6": "FQ/E", "7": "FQ/DF", "8": "OFF", "9": "OFF", "10": "BQ/C", "11": "SG/E", "12": "SG/DF", "13": "OFF", "14": "OFF", "15": "SPL/NDG/C", "16": "RD/E", "17": "RD/DF", "18": "OFF", "19": "OFF", "20": "ISRF/2/C", "21": "ASW/3/E", "22": "ASW/3/DF", "23": "L", "24": "L", "25": "L", "26": "L", "27": "PMP/C", "28": "NDG/II/E", "29": "NDG/II/DF", "30": "OFF", "31": "ISRF/4/C"}}, {"sl": 60, "name": "PRAKASH ACHARY", "days": {"1": "CIVIL/DF", "2": "ISRF/1/B", "3": "OFF", "4": "OFF", "5": "CCTV/C", "6": "ASW/3/E", "7": "ASW/3/DF", "8": "CSOV166/D", "9": "OFF", "10": "OFF", "11": "CSOV 166/E", "12": "NM/B", "13": "RD/D", "14": "OFF", "15": "OFF", "16": "PMP/C", "17": "SK/E", "18": "SK/DF", "19": "SNG/1", "20": "OFF", "21": "OFF", "22": "SPL/NDG/C", "23": "CCTV/B", "24": "L", "25": "L", "26": "FQ/II/E", "27": "FQ/II/DF", "28": "ADD/7", "29": "ISRF/5/B", "30": "L", "31": "L"}}, {"sl": 61, "name": "PRAKASHAN C", "days": {"1": "OFF", "2": "L", "3": "ASW/3/E", "4": "ASW/3/DF", "5": "SPL/NDG/B", "6": "OFF", "7": "OFF", "8": "BQ/C", "9": "AG/2/E", "10": "AG/2/DF", "11": "CSOV166/D", "12": "L", "13": "OFF", "14": "SNG/2", "15": "NM/II/B", "16": "ISRF/4/B", "17": "SPL/D.   DC/2/E", "18": "CSOV 166/D", "19": "OFF", "20": "OFF", "21": "ISRF/5/C", "22": "SK/E", "23": "SK/D, ISRF/2/C", "24": "OFF", "25": "OFF", "26": "NM/II/C", "27": "FQ/II/E", "28": "FQ/II/DF", "29": "HN/1", "30": "L", "31": "L"}}, {"sl": 62, "name": "PRASANTH B", "days": {"1": "NDG/1/E", "2": "NDG/1/DF", "3": "OFF", "4": "OFF", "5": "ISRF/2/C", "6": "SOV 159/E", "7": "SOV 159/DF", "8": "SNG/1", "9": "OFF", "10": "OFF", "11": "OFF", "12": "ASW/3/F", "13": "DC/2/E", "14": "DC/2/DF", "15": "SPL/D", "16": "OFF", "17": "OFF", "18": "ISRF/3/C", "19": "ASW/3/E", "20": "ASW/3/DF", "21": "ADD/SG", "22": "OFF", "23": "OFF", "24": "FQ/E", "25": "FQ/DF", "26": "SK/E", "27": "SK/DF", "28": "OFF", "29": "OFF", "30": "CCTV/C", "31": "FQ/II/D"}}, {"sl": 63, "name": "PRASANTH CK", "days": {"1": "SNG/2", "2": "NM/II/B", "3": "L", "4": "L", "5": "L", "6": "PMP/C", "7": "CIVIL/E", "8": "CIVIL/DF", "9": "ISRF/4/B", "10": "OFF", "11": "OFF", "12": "ISRF/2/C", "13": "ASW/1/E", "14": "ADD/SG", "15": "OFF", "16": "OFF", "17": "SG/E", "18": "SG/DF", "19": "ISRF/5/B", "20": "OFF", "21": "OFF", "22": "AG/2/E", "23": "AG/2/DF", "24": "NDG/II/E", "25": "NDG/II/D,CCTV/C", "26": "OFF", "27": "OFF", "28": "ISRF/5/C", "29": "RD/E", "30": "RD/DF", "31": "L"}}, {"sl": 64, "name": "PRASANTH KP", "days": {"1": "OFF", "2": "OFF", "3": "L", "4": "ISRF/5/C", "5": "ISRF/3/B", "6": "L", "7": "L", "8": "L", "9": "SK/E", "10": "SK/DF", "11": "SNG/1,ISRF/1/C", "12": "OFF", "13": "OFF", "14": "PMP/C", "15": "ISRF/4/B", "16": "CCTV/B", "17": "L", "18": "OFF", "19": "CSOV 166/E", "20": "ISRF/2/B", "21": "NM/B", "22": "OFF", "23": "OFF", "24": "ISRF/4/C", "25": "ASW/1/E", "26": "ASW/1/DF", "27": "OFF", "28": "ISRF/3/C", "29": "AG/1/E", "30": "AG/1/DF", "31": "SOV 159/D"}}, {"sl": 65, "name": "PRAVEEN KUMAR B", "days": {"1": "OFF", "2": "NM/C", "3": "AG/2/E", "4": "AG/2/DF", "5": "ISRF/5/B", "6": "OFF", "7": "OFF", "8": "CSOV 166/E", "9": "ADD/4", "10": "AG/1/D", "11": "OFF", "12": "OFF", "13": "ISRF/4/C", "14": "SK/E", "15": "SK/DF", "16": "OFF", "17": "OFF", "18": "ISRF/1/C", "19": "FQ/E", "20": "FQ/D", "21": "OFF", "22": "OFF", "23": "ASW/3/E", "24": "ASW/3/DF", "25": "CCTV/B", "26": "CSOV 166/D", "27": "OFF", "28": "OFF", "29": "CCTV/C", "30": "SOV 159/E", "31": "ISRF/4/B"}}, {"sl": 66, "name": "RADHAKRISHNA PILLAI", "days": {"1": "OFF", "2": "OFF", "3": "OFF", "4": "ISRF/4/C", "5": "ASW/1/E", "6": "ASW/1/DF", "7": "ADD/4", "8": "OFF", "9": "L", "10": "PMP/C", "11": "AG/2/E", "12": "AG/2/DF", "13": "OFF", "14": "L", "15": "OFF", "16": "NM/II/C", "17": "SOV 159/E", "18": "SOV 159/DF", "19": "OFF", "20": "OFF", "21": "OFF", "22": "SG/F", "23": "NDG/1/E", "24": "NDG/1/DF", "25": "PMP/B", "26": "SK/D", "27": "OFF", "28": "OFF", "29": "CP/STR/C", "30": "CP/STR/B", "31": "CP/STR/B,CP/STR/C"}}, {"sl": 67, "name": "RAJAN PILLAI", "days": {"1": "1              HN/1", "2": "OFF", "3": "PMP/C", "4": "DC/2/E", "5": "DC/2/DF", "6": "SK/DF", "7": "OFF", "8": "OFF", "9": "SG/E", "10": "SG/DF", "11": "OFF", "12": "OFF", "13": "OFF", "14": "OFF", "15": "ISRF/5/C", "16": "FQ/II/E", "17": "FQ/II/DF", "18": "OFF", "19": "OFF", "20": "FQ/F", "21": "AG/1/E", "22": "AG/1/DF", "23": "CSOV 166/D", "24": "OFF", "25": "AG/2/E", "26": "RD/E", "27": "RD/DF", "28": "OFF", "29": "OFF", "30": "NM/II/C", "31": "ASW/3/E"}}, {"sl": 68, "name": "RAJASEKHARAN G", "days": {"1": "OFF", "2": "DC/2/E", "3": "DC/2/DF", "4": "CSOV 166/D", "5": "OFF", "6": "CIVIL/E", "7": "CIVIL/DF", "8": "ISRF/4/B", "9": "OFF", "10": "OFF", "11": "NM/C", "12": "SOV159/E", "13": "SOV159/DF", "14": "ASW/1/D", "15": "OFF", "16": "SPL/NDG/C", "17": "BQ/B", "18": "ISRF/5/B", "19": "OFF", "20": "OFF", "21": "OFF", "22": "FQ/E", "23": "FQ/DF", "24": "CSOV166/D", "25": "L", "26": "L", "27": "L", "28": "L", "29": "SK/E", "30": "SK/DF", "31": "NM/B"}}, {"sl": 69, "name": "RAJEEV VM", "days": {"1": "ISRF/4/C", "2": "GH/E", "3": "GH/DF", "4": "CCTV/B", "5": "OFF", "6": "OFF", "7": "OFF", "8": "NDG/1/E", "9": "NDG/1/DF", "10": "ISRF/4/B", "11": "CCTV/B", "12": "OFF", "13": "OFF", "14": "L", "15": "L", "16": "L", "17": "NM/II/C", "18": "SPL/NDG/B", "19": "CCTV/B", "20": "OFF", "21": "OFF", "22": "ISRF/1/C", "23": "ADD/7", "24": "CCTV/B", "25": "L", "26": "L", "27": "L", "28": "CCTV/C", "29": "ASW/1/E", "30": "ASW/1/DF", "31": "ADD/4"}}, {"sl": 70, "name": "RAKESH R NAIR", "days": {"1": "L", "2": "L", "3": "L", "4": "ISRF/3/C", "5": "SG/E", "6": "SG/DF", "7": "OFF", "8": "OFF", "9": "CSOV 166/E", "10": "ISRF/5/B", "11": "ADD/4", "12": "ISRF/2/B", "13": "L", "14": "OFF", "15": "OFF", "16": "NM/C", "17": "FQ/E", "18": "FQ/D.SPL/NDG/C", "19": "HN/1", "20": "OFF", "21": "DC/2/E", "22": "DC/2/DF", "23": "CSOV166/E", "24": "ISRF/1/B", "25": "OFF", "26": "OFF", "27": "ISRF/5/C", "28": "SK/E", "29": "SK/DF", "30": "NM/B", "31": "OFF"}}, {"sl": 71, "name": "REGHU C", "days": {"1": "OFF", "2": "RD/E", "3": "RD/DF", "4": "ADD/7", "5": "OFF", "6": "OFF", "7": "ASW/3/E", "8": "ASW/3/DF", "9": "ISRF/1/B", "10": "OFF", "11": "OFF", "12": "AG/2/E", "13": "AG/2/DF", "14": "ISRF/2/B", "15": "OFF", "16": "OFF", "17": "NDG/1/E", "18": "NDG/1/DF", "19": "PMP/B", "20": "OFF", "21": "OFF", "22": "DC/2/E", "23": "DC/2/DF", "24": "NM/B", "25": "OFF", "26": "OFF", "27": "CIVIL/E", "28": "CIVIL/DF", "29": "BQ/B", "30": "OFF", "31": "OFF"}}, {"sl": 72, "name": "RENJITH C", "days": {"1": "BQ/C", "2": "SOV 159/E", "3": "SOV 159/DF", "4": "ISRF/2/B", "5": "OFF", "6": "OFF", "7": "NM/C", "8": "CIVIL/E", "9": "CIVIL/DF", "10": "SPL/D", "11": "OFF", "12": "OFF", "13": "SK/F", "14": "FQ/II/E", "15": "FQ/II/DF", "16": "OFF", "17": "OFF", "18": "DC/2/F", "19": "AG/2/E", "20": "AG/2/DF", "21": "SNG/1", "22": "OFF", "23": "OFF", "24": "ISRF/5/C", "25": "SNG/2", "26": "NM/B", "27": "OFF", "28": "OFF", "29": "GH/E", "30": "GH/DF", "31": "OFF"}}, {"sl": 73, "name": "RENJITH S", "days": {"1": "FQ/II/E", "2": "FQ/II/DF", "3": "NDG/1/E CSOV 166/D", "4": "OFF", "5": "OFF", "6": "ISRF/5/C", "7": "SOV 159/E", "8": "SOV 159/DF", "9": "OFF", "10": "OFF", "11": "DC/2/E", "12": "DC/2/DF", "13": "SPL/NDG/B", "14": "NM/B", "15": "OFF", "16": "OFF", "17": "SK/F", "18": "NDG/1/E", "19": "NDG/1/DF", "20": "CSOV166/D", "21": "OFF", "22": "OFF", "23": "GH/E", "24": "GH/DF", "25": "AG/1/DF", "26": "OFF", "27": "OFF", "28": "OFF", "29": "OFF", "30": "AG/1/E", "31": "AG/1/D"}}, {"sl": 74, "name": "RENJU K", "days": {"1": "SOV159/DF", "2": "ADD/4", "3": "OFF", "4": "SPL/NDG/C", "5": "NM/B", "6": "L", "7": "OFF", "8": "ASW/3/E", "9": "ASW/3/DF", "10": "RD/E", "11": "RD/DF", "12": "OFF", "13": "L", "14": "OFF", "15": "SK/E", "16": "SK/DF", "17": "ISRF/2/B", "18": "OFF", "19": "OFF", "20": "L", "21": "OFF", "22": "CCTV/C", "23": "SOV 159/E", "24": "SOV 159/DF", "25": "OFF", "26": "OFF", "27": "NDG/II/F", "28": "AG/1/E", "29": "AG/1/DF", "30": "PMP/B", "31": "L"}}, {"sl": 75, "name": "SANAL S", "days": {"1": "OFF", "2": "ISRF/5/C", "3": "RD/E", "4": "RD/DF", "5": "SNG/1", "6": "OFF", "7": "OFF", "8": "AG/1/E", "9": "AG/1/DF", "10": "ASW/3/E", "11": "ASW/3/DF", "12": "OFF", "13": "OFF", "14": "ISRF/4/C", "15": "SG/E", "16": "SG/DF", "17": "OFF", "18": "OFF", "19": "SOV 159/E", "20": "SOV 159/DF", "21": "NM/II/B", "22": "OFF", "23": "OFF", "24": "ISRF/3/C", "25": "NDG/II/E", "26": "NDG/II/DF", "27": "OFF", "28": "OFF", "29": "OFF", "30": "AG/2/E", "31": "AG/2/D"}}, {"sl": 76, "name": "SANJU KRISHNAN", "days": {"1": "OFF", "2": "OFF", "3": "CCTV/C", "4": "SG/E", "5": "SG/DF", "6": "OFF", "7": "OFF", "8": "OFF", "9": "NM/C", "10": "CIVIL/E", "11": "CIVIL/DF", "12": "OFF", "13": "OFF", "14": "ISRF/1/C", "15": "ASW/1/E", "16": "ASW/1/DF", "17": "OFF", "18": "OFF", "19": "DC/2/E", "20": "DC/2/DF", "21": "ADD/4", "22": "PMP/B", "23": "OFF", "24": "OFF", "25": "ISRF/2/C", "26": "AG/1/E", "27": "AG/1/DF", "28": "OFF", "29": "OFF", "30": "Q3/C", "31": "Q3/B"}}, {"sl": 77, "name": "SANTHOSH KUMAR G", "days": {"1": "CCTV/B", "2": "ISRF/2/B", "3": "BQ/B", "4": "OFF", "5": "OFF", "6": "SPL/NDG/B", "7": "NM/B", "8": "CCTV/B", "9": "BQ/B", "10": "OFF", "11": "OFF", "12": "L", "13": "BQ/B", "14": "ISRF/4/B", "15": "SNG/2", "16": "BQ/B", "17": "OFF", "18": "L", "19": "L", "20": "CSOV166/E", "21": "SPL/NDG/B", "22": "ADD/4", "23": "OFF", "24": "OFF", "25": "ISRF/3/B", "26": "ISRF/4/B", "27": "PMP/B", "28": "SNG/1", "29": "L", "30": "OFF", "31": "SPL/NDG/B"}}, {"sl": 78, "name": "SASIDHARAN PILLAI", "days": {"1": "OFF", "2": "ASW/1/F", "3": "CSOV166/E", "4": "NM/II/B", "5": "ISRF/1/B", "6": "OFF", "7": "L", "8": "L", "9": "ISRF/3/C", "10": "FQ/II/E", "11": "FQ/II/DF", "12": "CCTV/B", "13": "OFF", "14": "OFF", "15": "OFF", "16": "ISRF/1/C", "17": "NDG/II/E", "18": "NDG/II/DF", "19": "ASW/1/E", "20": "ASW/1/DF", "21": "OFF", "22": "OFF", "23": "L", "24": "L", "25": "PMP/C", "26": "SG/E", "27": "SG/DF", "28": "OFF", "29": "OFF", "30": "NM/C", "31": "CSOV166/D,ISRF/2/C"}}, {"sl": 79, "name": "SATHEESAN K", "days": {"1": "L", "2": "L", "3": "L", "4": "L", "5": "FQ/II/E", "6": "FQ/II/DF", "7": "NM/II/B", "8": "ADD/SG", "9": "OFF", "10": "L", "11": "L", "12": "PMP/C", "13": "SG/E", "14": "SG/DF", "15": "ISRF/3/B", "16": "L", "17": "L", "18": "ISRF/2/C", "19": "RD/E", "20": "RD/DF", "21": "OFF", "22": "OFF", "23": "NM/II/C", "24": "AG/1/E", "25": "ISRF/4/B.   SG/F", "26": "ISRF/5/B", "27": "L", "28": "L", "29": "BQ/C", "30": "NDG/II/E", "31": "NDG/II/D, ISRF/3/C"}}, {"sl": 80, "name": "SHAJI K", "days": {"1": "ASW/1/E", "2": "ASW/1/D", "3": "ISRF/5/B", "4": "ISRF/3/B", "5": "OFF", "6": "OFF", "7": "CCTV/C", "8": "RD/E", "9": "RD/DF", "10": "SK/E", "11": "SK/DF", "12": "OFF", "13": "OFF", "14": "OFF", "15": "NM/C", "16": "ADD/4", "17": "OFF", "18": "OFF", "19": "OFF", "20": "SOV 159/E", "21": "SOV 159/DF", "22": "BQ/B", "23": "OFF", "24": "OFF", "25": "ISRF/3/C", "26": "CIVIL/E", "27": "CIVIL/DF", "28": "ISRF/2/B", "29": "SPL/D", "30": "L", "31": "L"}}, {"sl": 81, "name": "SHYJU KM", "days": {"1": "CIVIL/E", "2": "CIVIL/DF", "3": "PMP/B", "4": "OFF", "5": "OFF", "6": "DC/2/E", "7": "DC/2/DF", "8": "NM/B", "9": "OFF", "10": "OFF", "11": "NDG/II/E", "12": "NDG/II/DF", "13": "ISRF/5/B", "14": "OFF", "15": "OFF", "16": "AG/2/E", "17": "AG/2/DF", "18": "SNG/1", "19": "OFF", "20": "OFF", "21": "SK/E", "22": "SK/DF", "23": "SPL/NDG/B", "24": "ADD/4", "25": "L", "26": "L", "27": "L", "28": "FQ/II/E", "29": "FQ/II/DF", "30": "SPL/D", "31": "OFF"}}, {"sl": 82, "name": "SREEKUMAR MS", "days": {"1": "OFF", "2": "ISRF/1/C", "3": "SG/E", "4": "SG/DF", "5": "ADD/SG", "6": "OFF", "7": "OFF", "8": "ISRF/3/C", "9": "HN/II", "10": "NM/B", "11": "OFF", "12": "OFF", "13": "RD/E", "14": "RD/DF", "15": "ADD/7", "16": "OFF", "17": "OFF", "18": "OFF", "19": "ISRF/4/C", "20": "NDG/II/E", "21": "NDG/II/DF", "22": "SG/D", "23": "OFF", "24": "OFF", "25": "ASW/3/E", "26": "ASW/3/DF", "27": "ISRF/1/B", "28": "HN/1", "29": "OFF", "30": "ISRF/5/C", "31": "AG/2/E"}}, {"sl": 83, "name": "SREEMURUKAN S", "days": {"1": "RD/F", "2": "SK/E", "3": "SK/DF", "4": "ADD/SG", "5": "OFF", "6": "NM/C", "7": "NDG/1/E", "8": "NDG/1/DF", "9": "OFF", "10": "OFF", "11": "OFF", "12": "ASW/1/E", "13": "ASW/1/DF", "14": "CSOV166/D", "15": "OFF", "16": "OFF", "17": "AG/1/E", "18": "AG/1/DF", "19": "SPL/D", "20": "OFF", "21": "OFF", "22": "NM/II/C", "23": "FQ/E", "24": "FQ/DF", "25": "ISRF/5/B", "26": "OFF", "27": "OFF", "28": "OFF", "29": "SOV 159/E", "30": "SOV 159/DF", "31": "CIVIL/D"}}, {"sl": 84, "name": "SUDHEESH S", "days": {"1": "NM/II/B", "2": "NDG/II/E", "3": "NDG/II/DF", "4": "ISRF/5/B", "5": "OFF", "6": "OFF", "7": "SK/E", "8": "SK/DF", "9": "CSOV166/D", "10": "OFF", "11": "OFF", "12": "OFF", "13": "PMP/C", "14": "DC/2/E", "15": "DC/2/DF", "16": "OFF", "17": "OFF", "18": "HN/II", "19": "NM/B", "20": "CCTV/B", "21": "OFF", "22": "OFF", "23": "SK/F", "24": "FQ/II/E", "25": "FQ/II/DF", "26": "ASW/3/E", "27": "ASW/3/DF", "28": "OFF", "29": "OFF", "30": "NDG/II/F", "31": "CIVIL/E"}}, {"sl": 85, "name": "SUNIL KUMAR G", "days": {"1": "SPL/D", "2": "OFF", "3": "OFF", "4": "BQ/C", "5": "SOV159/E", "6": "SOV159/DF", "7": "PMP/B", "8": "OFF", "9": "OFF", "10": "FQ/E", "11": "FQ/DF", "12": "ISRF/4/B", "13": "OFF", "14": "OFF", "15": "OFF", "16": "ISRF/2/C", "17": "GH/E", "18": "GH/DF", "19": "OFF", "20": "OFF", "21": "OFF", "22": "AG/1/E", "23": "AG/1/DF", "24": "DC/2/E", "25": "DC/2/DF", "26": "NM/II/B", "27": "OFF", "28": "OFF", "29": "ISRF/3/C", "30": "NDG/1/E", "31": "NDG/1/D"}}, {"sl": 86, "name": "SUNIL KUMAR K", "days": {"1": "OFF", "2": "NDG/II/F", "3": "SNG/2", "4": "NM/B", "5": "OFF", "6": "L", "7": "ISRF/1/C", "8": "DC/2/E", "9": "DC/2/DF", "10": "CCTV/B", "11": "OFF", "12": "OFF", "13": "BQ/C", "14": "ASW/3/E", "15": "ASW/3/DF", "16": "HN/1", "17": "OFF", "18": "OFF", "19": "SK/E", "20": "SK/DF", "21": "ISRF/4/B", "22": "OFF", "23": "OFF", "24": "SPL/NDG/C", "25": "CIVIL/E", "26": "CIVIL/DF", "27": "ISRF/2/B", "28": "ISRF/3/B", "29": "OFF", "30": "L", "31": "L"}}, {"sl": 87, "name": "SURESH C", "days": {"1": "1                   AG/2/E", "2": "AG/2/DF", "3": "SNG/1", "4": "OFF", "5": "OFF", "6": "BQ/C", "7": "DC/2/E", "8": "DC/2/DF", "9": "OFF", "10": "OFF", "11": "SOV 159/E", "12": "SOV 159/DF", "13": "ISRF/3/B", "14": "ISRF/1/B", "15": "OFF", "16": "OFF", "17": "OFF", "18": "ASW/3/E", "19": "ASW/3/DF", "20": "OFF", "21": "OFF", "22": "SNG/2", "23": "NM/II/B", "24": "PMP/B", "25": "OFF", "26": "ISRF/1/C", "27": "FQ/E", "28": "FQ/DF", "29": "OFF", "30": "OFF", "31": "OFF"}}, {"sl": 88, "name": "SURESH CII", "days": {"1": "OFF", "2": "NM/II/C", "3": "GH/E", "4": "GH/DF", "5": "OFF", "6": "NDG/II/E", "7": "NDG/II/DF", "8": "SPL/D", "9": "OFF", "10": "OFF", "11": "OFF", "12": "ISRF/5/C", "13": "AG/2/E", "14": "AG/2/DF", "15": "AG/1/D", "16": "OFF", "17": "OFF", "18": "ASW/1/E", "19": "ASW/1/DF", "20": "CIVIL/E", "21": "CIVIL/DF", "22": "OFF", "23": "OFF", "24": "ISRF/2/C", "25": "FQ/E", "26": "FQ/DF", "27": "OFF", "28": "OFF", "29": "SNG/2", "30": "ASW/3/E", "31": "ASW/3/D"}}, {"sl": 89, "name": "SURESH KUMAR A", "days": {"1": "OFF", "2": "FQ/II/E", "3": "FQ/II/DF", "4": "SPL/NDG/B", "5": "OFF", "6": "OFF", "7": "HN/II", "8": "BQ/B", "9": "ADD/7", "10": "OFF", "11": "OFF", "12": "OFF", "13": "ISRF/2/C", "14": "AG/1/E", "15": "ISRF/1/B,   AG/1/F", "16": "SPL/D", "17": "OFF", "18": "OFF", "19": "OFF", "20": "ISRF/4/C", "21": "CIVIL/E", "22": "CIVIL/DF", "23": "ADD/SG", "24": "OFF", "25": "NM/II/C", "26": "GH/E", "27": "GH/DF", "28": "CSOV 166/D", "29": "OFF", "30": "OFF", "31": "CCTV/C"}}, {"sl": 90, "name": "THULASIDHARAN PILLAI", "days": {"1": "SOV159/E", "2": "SOV159/DF", "3": "ISRF/3/B", "4": "OFF", "5": "OFF", "6": "OFF", "7": "RD/E", "8": "RD/DF", "9": "ISRF/5/B", "10": "OFF", "11": "OFF", "12": "NM/C", "13": "SK/E", "14": "SK/DF", "15": "ADD/SG", "16": "OFF", "17": "OFF", "18": "CSOV166/E", "19": "BQ/B", "20": "NM/B", "21": "OFF", "22": "OFF", "23": "ISRF/3/C", "24": "AG/2/E", "25": "AG/2/DF", "26": "SNG/1.     PMP/C", "27": "NDG/II/D", "28": "OFF", "29": "OFF", "30": "OFF", "31": "HN/II"}}, {"sl": 91, "name": "VARGHESE KO", "days": {"1": "RD/E", "2": "RD/DF", "3": "OFF", "4": "OFF", "5": "FQ/E", "6": "FQ/DF", "7": "CSOV166/D", "8": "OFF", "9": "OFF", "10": "AG/2/E", "11": "AG/2/DF", "12": "ISRF/1/B", "13": "OFF", "14": "OFF", "15": "ASW/3/E", "16": "ASW/3/DF", "17": "SPL/NDG/B", "18": "OFF", "19": "OFF", "20": "OFF", "21": "SNG/2", "22": "NM/II/B", "23": "PMP/B", "24": "L", "25": "L", "26": "L", "27": "ISRF/1/C", "28": "ISRF/4/B", "29": "NDG/II/E", "30": "NDG/II/D.  FQ/II/E", "31": "ISRF/5/B"}}, {"sl": 92, "name": "VARGHESE KX", "days": {"1": "CSOV166/E", "2": "ASW/3/E", "3": "ASW/3/DF", "4": "SNG/1", "5": "OFF", "6": "ISRF/4/C", "7": "AG/2/E", "8": "AG/2/DF", "9": "SPL/NDG/B", "10": "OFF", "11": "OFF", "12": "ISRF/3/C", "13": "NDG/1/E", "14": "NDG/1/DF", "15": "OFF", "16": "OFF", "17": "FQ/II/E", "18": "FQ/II/DF", "19": "ADD/4", "20": "OFF", "21": "OFF", "22": "NM/C", "23": "BQ/B", "24": "L", "25": "L", "26": "L", "27": "OFF", "28": "ISRF/2/C", "29": "HN/II", "30": "CCTV/B", "31": "L"}}, {"sl": 93, "name": "VENUGOPAL KB", "days": {"1": "1            ISRF/2/B", "2": "OFF", "3": "SK/E", "4": "SK/DF", "5": "SPL/D", "6": "L", "7": "OFF", "8": "OFF", "9": "AG/1/E", "10": "ISRF/3/B,   AG/1/F", "11": "GH/E", "12": "GH/DF", "13": "OFF", "14": "OFF", "15": "FQ/II/E", "16": "FQ/II/DF", "17": "ADD/7", "18": "OFF", "19": "OFF", "20": "ISRF/3/C", "21": "CSOV 166/E", "22": "CCTV/B", "23": "ISRF/1/B", "24": "SNG/1", "25": "OFF", "26": "L", "27": "L", "28": "SNG/2", "29": "NM/II/B", "30": "HN/1", "31": "OFF"}}, {"sl": 94, "name": "VIJAYAN NAIR G", "days": {"1": "PMP/C", "2": "ASW/1/E", "3": "ASW/1/DF", "4": "OFF", "5": "OFF", "6": "CSOV 166/E", "7": "ISRF/5/B", "8": "ADD/4", "9": "L", "10": "OFF", "11": "OFF", "12": "NM/II/C", "13": "NDG/II/E", "14": "NDG/II/DF", "15": "ISRF/2/B", "16": "OFF", "17": "OFF", "18": "OFF", "19": "L", "20": "SK/E", "21": "SK/DF", "22": "ISRF/1/B", "23": "HN/1 SPL/NDG/C", "24": "ADD/7", "25": "OFF", "26": "L", "27": "ISRF/4/C", "28": "GH/E", "29": "GH/DF", "30": "L", "31": "L"}}, {"sl": 95, "name": "VIJIMON K", "days": {"1": "PMP/B", "2": "CCTV/B", "3": "ADD/SG BQ/C", "4": "OFF", "5": "OFF", "6": "OFF", "7": "NM/II/C", "8": "ASW/1/E", "9": "ASW/1/DF", "10": "SPL/NDG/B", "11": "OFF", "12": "OFF", "13": "OFF", "14": "NM/C", "15": "GH/E", "16": "GH/DF", "17": "ADD/4", "18": "OFF", "19": "OFF", "20": "SPL/NDG/C", "21": "BQ/B", "22": "OFF", "23": "OFF", "24": "Q3/C", "25": "Q3/B", "26": "OFF", "27": "OFF", "28": "OFF", "29": "Q3/C", "30": "Q3/B", "31": "SPL/D"}}, {"sl": 96, "name": "VINEESH KUMAR V", "days": {"1": "L", "2": "L", "3": "ISRF/1/C", "4": "AG/1/E", "5": "AG/1/DF", "6": "OFF", "7": "OFF", "8": "NM/II/C", "9": "CIVIL/E", "10": "CIVIL/DF", "11": "ADD/SG", "12": "OFF", "13": "L", "14": "SPL/NDG/C", "15": "DC/2/E", "16": "DC/2/DF", "17": "ISRF/1/B", "18": "L", "19": "L", "20": "L", "21": "ISRF/2/C", "22": "NDG/1/E", "23": "ISRF/5/B,NDG/1/F", "24": "BQ/B", "25": "OFF", "26": "OFF", "27": "SOV159/E", "28": "SOV159/DF", "29": "ISRF/4/B", "30": "OFF", "31": "L"}}, {"sl": 97, "name": "VINEESH KUMAR K", "days": {"1": "OFF", "2": "AG/1/E", "3": "AG/1/DF", "4": "ASW/3/E", "5": "ASW/3/DF", "6": "OFF", "7": "OFF", "8": "NM/C", "9": "FQ/II/E", "10": "FQ/II/DF", "11": "OFF", "12": "OFF", "13": "OFF", "14": "ISRF/5/C", "15": "NDG/1/E", "16": "NDG/1/DF", "17": "HN/1 ISRF/4/C", "18": "ISRF/1/B", "19": "L", "20": "L", "21": "L", "22": "L", "23": "L", "24": "PMP/C", "25": "GH/E", "26": "GH/DF", "27": "OFF", "28": "GH/F", "29": "DC/2/E", "30": "DC/2/DF", "31": "L"}}, {"sl": 98, "name": "VINEESH V", "days": {"1": "SPL/NDG/C", "2": "NM/B", "3": "ADD/7", "4": "OFF", "5": "OFF", "6": "ISRF/1/C", "7": "CCTV/B", "8": "HN/1", "9": "OFF", "10": "OFF", "11": "ISRF/4/C", "12": "NDG/II/E", "13": "NDG/II/DF", "14": "SPL/NDG/B", "15": "OFF", "16": "OFF", "17": "OFF", "18": "ISRF/5/C", "19": "ISRF/4/B", "20": "ISRF/1/B", "21": "CSOV166/D", "22": "OFF", "23": "OFF", "24": "OFF", "25": "AG/1/E", "26": "ASW/1/E", "27": "ASW/1/DF", "28": "SPL/D", "29": "OFF", "30": "BQ/C", "31": "RD/E"}}, {"sl": 99, "name": "VINOD KG", "days": {"1": "CP/STR/B", "2": "OFF", "3": "OFF", "4": "NM/II/C", "5": "NDG/II/E", "6": "NDG/II/DF", "7": "ISRF/4/B", "8": "OFF", "9": "OFF", "10": "ISRF/1/C", "11": "ASW/3/E", "12": "ASW/3/D", "13": "OFF", "14": "OFF", "15": "ISRF/3/C", "16": "GH/E", "17": "GH/DF", "18": "OFF", "19": "OFF", "20": "BQ/C", "21": "FQ/E", "22": "FQ/DF", "23": "ISRF/2/B", "24": "L", "25": "L", "26": "L", "27": "L", "28": "CP/STR/C", "29": "CP/STR/B", "30": "SNG/1 CP/STR/C", "31": "OFF"}}, {"sl": 100, "name": "VINOD KUMAR A", "days": {"1": "ISRF/5/C", "2": "HN/II", "3": "NM/B", "4": "BQ/B", "5": "L", "6": "OFF", "7": "OFF", "8": "CCTV/C", "9": "ASW/1/E", "10": "ASW/1/DF", "11": "ISRF/4/B", "12": "L", "13": "OFF", "14": "SG/E", "15": "SG/DF", "16": "PMP/B", "17": "OFF", "18": "OFF", "19": "PMP/C", "20": "RD/E", "21": "RD/DF", "22": "ADD/7", "23": "OFF", "24": "OFF", "25": "NM/C", "26": "AG/1/DF", "27": "ISRF/3/B", "28": "OFF", "29": "OFF", "30": "OFF", "31": "L"}}, {"sl": 101, "name": "VIPIN RAJ R", "days": {"1": "1 SK/E", "2": "SK/DF", "3": "NDG/II/E", "4": "NDG/II/D", "5": "OFF", "6": "OFF", "7": "ISRF/4/C", "8": "FQ/E", "9": "FQ/DF", "10": "OFF", "11": "OFF", "12": "ASW/1/F", "13": "CSOV166/E", "14": "NM/II/B", "15": "SNG/1", "16": "OFF", "17": "OFF", "18": "BQ/C", "19": "FQ/II/E", "20": "FQ/II/DF", "21": "OFF", "22": "OFF", "23": "DC/2/E", "24": "DC/2/DF", "25": "CSOV 166/E", "26": "OFF", "27": "OFF", "28": "OFF", "29": "ISRF/5/C", "30": "RD/E", "31": "RD/D SNG/2"}}, {"sl": 102, "name": "PRAJEESH P", "days": {"1": "OFF", "2": "ISRF/2/C", "3": "FQ/II/E", "4": "FQ/II/DF", "5": "ADD/4", "6": "OFF", "7": "OFF", "8": "L", "9": "ISRF/1/C", "10": "PMP/B", "11": "L", "12": "L", "13": "ISRF/5/C", "14": "SOV 159/E", "15": "SOV 159/DF", "16": "CSOV166/E", "17": "NM/II/B", "18": "DC/2/D", "19": "OFF", "20": "OFF", "21": "ISRF/4/C", "22": "RD/E", "23": "RD/DF", "24": "OFF", "25": "OFF", "26": "SPL/NDG/C", "27": "SG/E", "28": "SG/DF", "29": "SNG/1", "30": "OFF", "31": "L"}}, {"sl": 103, "name": "RAJEEV KUMAR NK", "days": {"1": "1              ADD/SG", "2": "OFF", "3": "OFF", "4": "AG/2/E", "5": "AG/2/DF", "6": "OFF", "7": "OFF", "8": "OFF", "9": "CCTV/C", "10": "CSOV166/D.NDG/II/F", "11": "ISRF/1/B", "12": "L", "13": "L", "14": "OFF", "15": "NM/II/C", "16": "NDG/1/E", "17": "NDG/1/DF", "18": "ISRF/2/B", "19": "OFF", "20": "OFF", "21": "FQ/II/E", "22": "FQ/II/DF", "23": "ISRF/3/B", "24": "OFF", "25": "L", "26": "FQ/E", "27": "FQ/DF", "28": "BQ/B", "29": "OFF", "30": "SPL/NDG/C", "31": "ASW/1/E"}}, {"sl": 104, "name": "PRADEEP KUMAR KR", "days": {"1": "SK/DF", "2": "SPL/NDG/B", "3": "OFF", "4": "ISRF/2/C", "5": "NDG/1/E", "6": "NDG/1/DF", "7": "SPL/D", "8": "FQ/F", "9": "GH/E", "10": "BQ/B", "11": "ISRF/3/B", "12": "L", "13": "L", "14": "L", "15": "BQ/C", "16": "ASW/3/E", "17": "ASW/3/DF", "18": "AG/1/E", "19": "AG/1/DF", "20": "OFF", "21": "ASW/1/F", "22": "CSOV 166/D", "23": "L", "24": "L", "25": "OFF", "26": "L", "27": "L", "28": "L", "29": "CSOV 166/E", "30": "NM/II/B", "31": "ISRF/1/B"}}, {"sl": 105, "name": "DILEEP KUMAR", "days": {"1": "HN/II", "2": "PMP/B", "3": "ISRF/4/B", "4": "OFF", "5": "NM/II/C", "6": "SK/E", "7": "SK/DF", "8": "OFF", "9": "OFF", "10": "CSOV166/E", "11": "ISRF/2/B", "12": "ISRF/5/B.   CCTV/C", "13": "OFF", "14": "OFF", "15": "OFF", "16": "SNG/2", "17": "NM/B", "18": "SPL/D", "19": "ADD/7", "20": "OFF", "21": "OFF", "22": "SG/E", "23": "SG/DF", "24": "ASW/3/E", "25": "ASW/3/DF", "26": "OFF", "27": "OFF", "28": "OFF", "29": "OFF", "30": "DC/2/E", "31": "DC/2/D"}}, {"sl": 106, "name": "SYAM LAL", "days": {"1": "ISRF/4/B", "2": "OFF", "3": "OFF", "4": "NDG/1/D.   NM/C", "5": "CSOV166/E", "6": "ISRF/5/B", "7": "OFF", "8": "OFF", "9": "NDG/1/E", "10": "NDG/1/DF", "11": "ADD/7", "12": "OFF", "13": "OFF", "14": "ISRF/3/C", "15": "AG/1/E", "16": "AG/1/DF", "17": "CSOV166/D", "18": "OFF", "19": "OFF", "20": "ASW/1/E", "21": "ASW/1/D. SG/E", "22": "ISRF/2/B", "23": "OFF", "24": "OFF", "25": "ISRF/4/C", "26": "SPL/NDG/B", "27": "GH/E", "28": "GH/D", "29": "OFF", "30": "OFF", "31": "PMP/C"}}, {"sl": 107, "name": "SUJITH PV", "days": {"1": "ISRF/2/C", "2": "NDG/1/E", "3": "NDG/1/DF", "4": "HN/1.   NDG/1/F", "5": "OFF", "6": "OFF", "7": "AG/1/E", "8": "AG/1/DF", "9": "SNG/1", "10": "ADD/4", "11": "OFF", "12": "OFF", "13": "NM/C", "14": "RD/E", "15": "RD/DF", "16": "CSOV 166/D", "17": "OFF", "18": "OFF", "19": "HN/II", "20": "PMP/B", "21": "ISRF/2/B", "22": "SPL/D", "23": "OFF", "24": "L", "25": "L", "26": "L", "27": "L", "28": "L", "29": "NM/II/C", "30": "CSOV 166/E", "31": "HN/1 ISRF/5/C"}}, {"sl": 108, "name": "RAJEEV RT", "days": {"1": "ASW/1/DF", "2": "SNG/1", "3": "OFF", "4": "OFF", "5": "SPL/NDG/C", "6": "AG/1/E", "7": "AG/1/DF", "8": "OFF", "9": "OFF", "10": "DC/2/E", "11": "DC/2/DF", "12": "CSOV166/E", "13": "NM/B", "14": "L", "15": "L", "16": "L", "17": "CCTV/C", "18": "NDG/II/E", "19": "NDG/II/DF", "20": "OFF", "21": "OFF", "22": "OFF", "23": "OFF", "24": "RD/E", "25": "RD/DF", "26": "SOV 159/E", "27": "SOV 159/DF", "28": "ISRF/1/B", "29": "OFF", "30": "GH/E", "31": "GH/D"}}];
+
+const STORAGE_KEY = "csl_dgr_roster_v4";
+const LOGO_KEY = "csl_dgr_custom_logo_v3";
+const MONTH_META_KEY = "csl_dgr_month_meta_v4";
+const MONTHS_STORAGE_KEY = "csl_dgr_months_map_v1";
+const DB_ROSTER_PATH = "cslDgrRoster/v3_dec2026";
+const DB_MONTHS_PATH = "cslDgrRoster/months";
+const WA_NUMBER_KEY = "csl_dgr_admin_wa_v1";
+const DEFAULT_ADMIN_WA = "910000000000";
+
+function getAdminWhatsApp() {
+  try {
+    const saved = (localStorage.getItem(WA_NUMBER_KEY) || "").replace(/[^0-9]/g, "");
+    return saved || DEFAULT_ADMIN_WA;
+  } catch (e) {
+    return DEFAULT_ADMIN_WA;
+  }
+}
+
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCikIui_doXPIFjlPNM8q8OqLTUTmGgv_k",
+  authDomain: "csl-dgr-security.firebaseapp.com",
+  databaseURL: "https://csl-dgr-security-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "csl-dgr-security",
+  storageBucket: "csl-dgr-security.firebasestorage.app",
+  messagingSenderId: "981462738496",
+  appId: "1:981462738496:web:dbd9e12683f033414361a5",
+  measurementId: "G-QKH3P49HTE"
+};
+
+let db = null;
+try {
+  if (typeof firebase !== "undefined") {
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+  }
+} catch (e) { db = null; }
+
+function setSyncBadge(text, ok) {
+  const el = document.getElementById("syncStatusPill");
+  if (!el) return;
+  el.textContent = text;
+  el.style.background = ok ? "rgba(34,197,94,0.2)" : "rgba(250,204,21,0.18)";
+  el.style.color = ok ? "#86efac" : "#fde047";
+  el.style.borderColor = ok ? "rgba(134,239,172,0.35)" : "rgba(253,224,71,0.35)";
+}
+
+let rosterData = JSON.parse(JSON.stringify(DEFAULT_ROSTER));
+let monthMeta = { year: 2026, monthIndex: 11, label: "December 2026", short: "DEC 2026" };
+let currentMonthKey = "2026-12";
+let monthsStore = {
+  "2026-12": {
+    monthMeta: { year: 2026, monthIndex: 11, label: "December 2026", short: "DEC 2026" },
+    rosterData: JSON.parse(JSON.stringify(DEFAULT_ROSTER))
+  }
+};
+function makeMonthKey(year, monthIndex) {
+  return `${year}-${String(monthIndex + 1).padStart(2, "0")}`;
+}
+
+function renderMonthSelector() {
+  const sel = document.getElementById("monthSelector");
+  if (!sel) return;
+  const keys = Object.keys(monthsStore).sort();
+  sel.innerHTML = keys.map(k => {
+    const label = (monthsStore[k] && monthsStore[k].monthMeta && monthsStore[k].monthMeta.label)
+      ? monthsStore[k].monthMeta.label
+      : k;
+    return `<option value="${k}">${label}</option>`;
+  }).join("");
+  if (monthsStore[currentMonthKey]) {
+    sel.value = currentMonthKey;
+  } else if (keys.length) {
+    currentMonthKey = keys[0];
+    sel.value = currentMonthKey;
+  }
+}
+
+function switchMonth(monthKey) {
+  if (!monthsStore[monthKey]) return;
+  currentMonthKey = monthKey;
+  monthMeta = monthsStore[monthKey].monthMeta;
+  rosterData = monthsStore[monthKey].rosterData;
+  selectedDay = computeAutoDay();
+  if (rosterData.length && !rosterData.some(s => s.sl === Number(mySelectedSl))) {
+    mySelectedSl = rosterData[0].sl;
+  }
+  renderMonthSelector();
+  populateAdminQuickEdit();
+  renderAll();
+}
+
+function computeAutoDay() {
+  const now = new Date();
+  const maxD = new Date(monthMeta.year, monthMeta.monthIndex + 1, 0).getDate();
+  if (now.getFullYear() === monthMeta.year && now.getMonth() === monthMeta.monthIndex) {
+    return Math.min(now.getDate(), maxD);
+  }
+  return Math.min(16, maxD);
+}
+
+let selectedDay = computeAutoDay();
+let activeTab = "all";
+let mySelectedSl = rosterData.length ? rosterData[0].sl : 1;
+let pinBuffer = "";
+
+function normalizeRosterArray(arr) {
+  if (!Array.isArray(arr) || !arr.length) return null;
+  const cleaned = arr
+    .filter(s => s && (s.name || s.id))
+    .filter(s => {
+      const nm = String(s.name || "").trim().toUpperCase();
+      return nm !== "NAME" && nm !== "SL NO" && nm !== "SL";
+    })
+    .map((s, idx) => {
+      const daysObj = {};
+      if (s.days && typeof s.days === "object") {
+        Object.keys(s.days).forEach(k => {
+          const cleanKey = String(k).trim();
+          const val = String(s.days[k] ?? "").trim();
+          daysObj[cleanKey] = val || "OFF";
+        });
+      }
+      return {
+        sl: Number(s.sl) || (idx + 1),
+        name: String(s.name || s.id || ("Staff " + (idx + 1))).trim(),
+        days: daysObj
+      };
+    });
+  return cleaned.length ? cleaned : null;
+}
+
+function loadSavedState() {
+  try {
+    const savedRoster = localStorage.getItem(STORAGE_KEY);
+    if (savedRoster) {
+      const parsed = JSON.parse(savedRoster);
+      const norm = normalizeRosterArray(parsed);
+      if (norm) rosterData = norm;
+    }
+    const savedMeta = localStorage.getItem(MONTH_META_KEY);
+    if (savedMeta) {
+      const m = JSON.parse(savedMeta);
+      if (m && m.label) monthMeta = m;
+    }
+    const savedLogo = localStorage.getItem(LOGO_KEY);
+    if (savedLogo) applyCustomLogo(savedLogo);
+  } catch (e) {}
+}
+
+function saveRosterState(pushToCloud = false) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(rosterData));
+    localStorage.setItem(MONTH_META_KEY, JSON.stringify(monthMeta));
+  } catch (e) {}
+  if (pushToCloud && db) {
+    setSyncBadge("Syncing...", false);
+    db.ref(DB_ROSTER_PATH).set({
+      monthMeta: monthMeta,
+      rosterData: rosterData,
+      updatedAt: Date.now()
+    }).then(() => setSyncBadge("Live Cloud", true))
+      .catch(() => setSyncBadge("Local Only", false));
+  }
+}
+
+function subscribeToCloudRoster() {
+  if (!db) { setSyncBadge("Local Mode", false); return; }
+  db.ref(DB_ROSTER_PATH).on("value", (snap) => {
+    const payload = snap.val();
+    if (!payload) {
+      saveRosterState(true);
+      return;
+    }
+    const rawList = Array.isArray(payload) ? payload : payload.rosterData;
+    const norm = normalizeRosterArray(rawList);
+    const isSampleCache = Array.isArray(norm) && norm.length === 108 &&
+      norm[0] && norm[0].days && norm[0].days["16"] === "CP/STR/C" &&
+      norm[14] && norm[14].days && norm[14].days["16"] === "ADD/SG, BQ/C";
+    if (isSampleCache) {
+      rosterData = JSON.parse(JSON.stringify(DEFAULT_ROSTER));
+      saveRosterState(true);
+      populateAdminQuickEdit();
+      renderAll();
+      setSyncBadge("Live Cloud", true);
+      return;
+    }
+    if (norm) {
+      rosterData = norm;
+      if (payload.monthMeta && payload.monthMeta.label) monthMeta = payload.monthMeta;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(rosterData));
+        localStorage.setItem(MONTH_META_KEY, JSON.stringify(monthMeta));
+      } catch (e) {}
+      if (!rosterData.some(s => s.sl === Number(mySelectedSl))) mySelectedSl = rosterData[0].sl;
+      populateAdminQuickEdit();
+      renderAll();
+      setSyncBadge("Live Cloud", true);
+    } else {
+      rosterData = JSON.parse(JSON.stringify(DEFAULT_ROSTER));
+      saveRosterState(true);
+      renderAll();
+    }
+  }, () => setSyncBadge("Local Mode", false));
+}
+
+function applyCustomLogo(dataUrl) {
+  document.getElementById("headerLogoBox").innerHTML = `<img src="${dataUrl}" alt="Logo">`;
+}
+
+function isRedCalendarDay(year, monthIndex, day) {
+  const dt = new Date(year, monthIndex, day);
+  const dow = dt.getDay();
+  if (dow === 0) return true; // Sunday
+  if (dow === 6) {
+    const satOrdinal = Math.ceil(day / 7);
+    if (satOrdinal === 2 || satOrdinal === 4) return true; // 2nd & 4th Saturday
+  }
+  const mm = monthIndex + 1;
+  // Major National / Central Govt Holidays
+  if (mm === 1 && day === 26) return true;  // Republic Day (Jan 26)
+  if (mm === 5 && day === 1) return true;   // May Day (May 1)
+  if (mm === 8 && day === 15) return true;  // Independence Day (Aug 15)
+  if (mm === 10 && day === 2) return true;  // Gandhi Jayanti (Oct 2)
+  if (mm === 12 && day === 25) return true; // Christmas (Dec 25)
+  return false;
+}
+
+function getDaysInMonth(year, monthIndex) { return new Date(year, monthIndex + 1, 0).getDate(); }
+
+function getWeekdayName(year, monthIndex, day) {
+  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  return days[new Date(year, monthIndex, day).getDay()];
+}
+
+function classifyDuty(val) {
+  const v = (val || "OFF").trim();
+  const up = v.toUpperCase();
+  if (up === "OFF" || up === "") return "off";
+  if (up === "L" || up === "LEAVE") return "leave";
+  if (v.includes(",") || /\s+/.test(v) || v.includes(".")) return "multi";
+  return "duty";
+}
+
+function isCarriedF(val) {
+  const v = String(val || "").trim().toUpperCase();
+  if (!v || v === "OFF" || v === "L" || v === "LEAVE") return false;
+  return /\/[A-Z]*F$/.test(v) || /\s+F$/.test(v);
+}
+
+function isStandaloneF(val) {
+  const v = String(val || "").trim().toUpperCase();
+  if (!v || v === "OFF" || v === "L" || v === "LEAVE") return false;
+  return isCarriedF(v) && !v.includes("DF");
+}
+
+function countMultiSlots(val) {
+  const v = String(val || "").trim();
+  if (!v || v.toUpperCase() === "OFF" || v.toUpperCase() === "L") return 0;
+  const parts = v.split(/[,;\n]+|\s{2,}|\.(?!\d)/).map(x => x.trim()).filter(Boolean);
+  return parts.length > 1 ? parts.length : 1;
+}
+
+function getDayBreakdown(dayKey) {
+  const dNum = Number(dayKey);
+  const prevKey = dNum > 1 ? String(dNum - 1) : null;
+  const dutyList = [], leaveList = [], offList = [], doubleList = [];
+  let postCount = 0;
+
+  rosterData.forEach(s => {
+    const val = (s.days && s.days[dayKey]) ? String(s.days[dayKey]).trim() : "OFF";
+    const up = val.toUpperCase();
+    const prevVal = (prevKey && s.days && s.days[prevKey]) ? String(s.days[prevKey]).trim() : "";
+
+    if (up === "L" || up === "LEAVE" || up.startsWith("L ")) {
+      leaveList.push({ sl: s.sl, name: s.name, duty: val, kind: "leave" });
+    } else if (up === "OFF" || up === "") {
+      offList.push({ sl: s.sl, name: s.name, duty: "OFF", kind: "off" });
+    } else if (up === "D") {
+      // Standalone D excluded from post count
+    } else {
+      const slots = countMultiSlots(val);
+      const isMulti = slots > 1;
+      const entry = { sl: s.sl, name: s.name, duty: val, kind: isMulti ? "multi" : "duty" };
+      dutyList.push(entry);
+      if (isMulti) doubleList.push(entry);
+      if (!isStandaloneF(val)) {
+        postCount += slots;
+      }
+    }
+
+    if (prevVal && isCarriedF(prevVal)) {
+      postCount += 1;
+      const carriedPost = prevVal.replace(/\/DF$/i, "/F");
+      dutyList.push({ sl: s.sl, name: s.name + " (Prev F)", duty: carriedPost, kind: "duty", carried: true });
+    }
+  });
+
+  return { dutyList, leaveList, offList, doubleList, postCount };
+}
+
+function renderDateStrip() {
+  const strip = document.getElementById("dateStrip");
+  const maxDay = getDaysInMonth(monthMeta.year, monthMeta.monthIndex);
+  if (selectedDay > maxDay) selectedDay = maxDay;
+
+  document.getElementById("appSubtitle").textContent = `${monthMeta.label} Roster`;
+  const _mts = document.getElementById("monthTitleShort"); if (_mts) _mts.textContent = monthMeta.short;
+  const mm = String(monthMeta.monthIndex + 1).padStart(2, "0");
+  const dd = String(selectedDay).padStart(2, "0");
+  document.getElementById("selectedDateLabel").textContent =
+    `${monthMeta.year}-${mm}-${dd} (${getWeekdayName(monthMeta.year, monthMeta.monthIndex, selectedDay)})`;
+
+  const dowShort = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  strip.innerHTML = "";
+  for (let d = 1; d <= maxDay; d++) {
+    const dow = dowShort[new Date(monthMeta.year, monthMeta.monthIndex, d).getDay()];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const redCls = isRedCalendarDay(monthMeta.year, monthMeta.monthIndex, d) ? " red-day" : "";
+    btn.className = "day-pill" + (d === selectedDay ? " active" : "") + redCls;
+    btn.innerHTML = `<span>${dow}</span><span class="d-num">${d}</span>`;
+    btn.addEventListener("click", () => { selectedDay = d; renderAll(); });
+    strip.appendChild(btn);
+  }
+  const activeEl = strip.querySelector(".day-pill.active");
+  if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+}
+
+function renderStats() {
+  const { postCount, leaveList, offList, doubleList } = getDayBreakdown(String(selectedDay));
+  document.getElementById("statActive").textContent = postCount;
+  document.getElementById("statLeave").textContent = leaveList.length;
+  document.getElementById("statOff").textContent = offList.length;
+  document.getElementById("statDouble").textContent = doubleList.length;
+}
+
+function openCategoryPopup(type) {
+  const { dutyList, leaveList, offList, doubleList } = getDayBreakdown(String(selectedDay));
+  let title = "", list = [];
+  if (type === "DUTY") {
+    const { postCount } = getDayBreakdown(String(selectedDay));
+    title = `ഡ്യൂട്ടി പോസ്റ്റുകൾ (${postCount} പോസ്റ്റ്) - Day ${selectedDay}`;
+    list = dutyList;
+  }
+  else if (type === "LEAVE") { title = `ലീവ് (L) ഉള്ളവർ (${leaveList.length} പേർ) - Day ${selectedDay}`; list = leaveList; }
+  else if (type === "OFF") { title = `OFF ഉള്ളവർ (${offList.length} പേർ) - Day ${selectedDay}`; list = offList; }
+  else if (type === "DOUBLE") { title = `ഡബിൾ ഡ്യൂട്ടി ഉള്ളവർ (${doubleList.length} പേർ) - Day ${selectedDay}`; list = doubleList; }
+
+  document.getElementById("categoryModalTitle").textContent = title;
+  const searchEl = document.getElementById("categorySearchInput");
+  searchEl.value = "";
+  renderCategoryListRows(list);
+  document.getElementById("categoryListModal").classList.add("open");
+
+  searchEl.oninput = () => {
+    const q = searchEl.value.trim().toLowerCase();
+    renderCategoryListRows(!q ? list : list.filter(item =>
+      String(item.sl).includes(q) || item.name.toLowerCase().includes(q) || item.duty.toLowerCase().includes(q)
+    ));
+  };
+}
+
+function renderCategoryListRows(items) {
+  const container = document.getElementById("categoryListBody");
+  if (!items.length) {
+    container.innerHTML = `<div style="padding:14px;text-align:center;color:#64748b;font-weight:700;">ഈ വിഭാഗത്തിൽ ഇപ്പോൾ ആരുമില്ല</div>`;
+    return;
+  }
+  container.innerHTML = items.map((item, idx) => {
+    const badgeCls = item.kind === "off" ? "off" : (item.kind === "leave" ? "leave" : (item.kind === "multi" ? "multi" : ""));
+    return `<div class="stat-list-item" data-sl="${item.sl}">
+      <div><strong style="color:#0b2149;">${idx + 1}.</strong> <span style="color:#64748b;font-weight:700;">[SL ${item.sl}]</span> <strong>${item.name}</strong></div>
+      <span class="duty-badge ${badgeCls}">${item.duty}</span>
+    </div>`;
+  }).join("");
+  container.querySelectorAll(".stat-list-item[data-sl]").forEach(row => {
+    row.addEventListener("click", () => {
+      mySelectedSl = Number(row.dataset.sl);
+      document.getElementById("categoryListModal").classList.remove("open");
+      switchTab("my");
+    });
+  });
+}
+
+function renderAllTab() {
+  const dKey = String(selectedDay);
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const st = document.getElementById("statusFilter").value;
+  const tbody = document.getElementById("allRosterBody");
+
+  const filtered = rosterData.filter(s => {
+    const duty = (s.days && s.days[dKey]) ? s.days[dKey] : "OFF";
+    const kind = classifyDuty(duty);
+    if (st === "DUTY" && (kind === "off" || kind === "leave")) return false;
+    if (st === "DOUBLE" && kind !== "multi") return false;
+    if (st === "OFF" && kind !== "off") return false;
+    if (st === "L" && kind !== "leave") return false;
+    if (!q) return true;
+    return String(s.sl).toLowerCase().includes(q) || String(s.name).toLowerCase().includes(q) || String(duty).toLowerCase().includes(q);
+  });
+
+  tbody.innerHTML = filtered.map(s => {
+    const duty = (s.days && s.days[dKey]) ? s.days[dKey] : "OFF";
+    const kind = classifyDuty(duty);
+    const badgeCls = kind === "off" ? "off" : (kind === "leave" ? "leave" : (kind === "multi" ? "multi" : ""));
+    return `<tr class="clickable-row" data-sl="${s.sl}">
+      <td class="sl-col">${s.sl}</td>
+      <td class="name-col">${s.name}</td>
+      <td style="text-align:right;"><span class="duty-badge ${badgeCls}">${duty}</span></td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="3" style="text-align:center;padding:14px;color:#64748b;">ഫലങ്ങൾ ഒന്നുമില്ല</td></tr>`;
+
+  tbody.querySelectorAll("tr.clickable-row").forEach(tr => {
+    tr.addEventListener("click", () => { mySelectedSl = Number(tr.dataset.sl); switchTab("my"); });
+  });
+}
+
+function renderPostTab() {
+  const dKey = String(selectedDay);
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const grid = document.getElementById("postGridContainer");
+  const map = new Map();
+
+  const prevKey = Number(dKey) > 1 ? String(Number(dKey) - 1) : null;
+  rosterData.forEach(s => {
+    const raw = (s.days && s.days[dKey]) ? String(s.days[dKey]).trim() : "OFF";
+    const kind = classifyDuty(raw);
+    if (kind !== "off" && kind !== "leave" && raw.toUpperCase() !== "D" && !isStandaloneF(raw)) {
+      raw.split(/[,;\n]+|\s{2,}|\.(?!\d)/).map(x => x.trim()).filter(Boolean).forEach(p => {
+        if (!map.has(p)) map.set(p, []);
+        map.get(p).push(`${s.sl}. ${s.name}`);
+      });
+    }
+    if (prevKey && s.days && s.days[prevKey]) {
+      const prevRaw = String(s.days[prevKey]).trim();
+      if (isCarriedF(prevRaw)) {
+        const carriedLabel = prevRaw.replace(/\/DF$/i, "/F");
+        if (!map.has(carriedLabel)) map.set(carriedLabel, []);
+        map.get(carriedLabel).push(`${s.sl}. ${s.name} (Prev F)`);
+      }
+    }
+  });
+
+  const posts = Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0])).filter(([post, people]) => {
+    if (!q) return true;
+    return post.toLowerCase().includes(q) || people.join(" ").toLowerCase().includes(q);
+  });
+
+  grid.innerHTML = posts.map(([post, people]) => `
+    <div class="post-card">
+      <span class="post-code">${post} (${people.length})</span>
+      <span class="post-staff">${people.join(", ")}</span>
+    </div>
+  `).join("") || `<div class="post-card"><span class="hint-txt">ഡ്യൂട്ടി വിവരങ്ങൾ ലഭ്യമല്ല</span></div>`;
+}
+
+function renderMyTab() {
+  const sel = document.getElementById("myStaffSelect");
+  if (sel.options.length !== rosterData.length) {
+    sel.innerHTML = rosterData.map(s => `<option value="${s.sl}">${s.sl}. ${s.name}</option>`).join("");
+  }
+  sel.value = String(mySelectedSl);
+  const person = rosterData.find(s => s.sl === Number(mySelectedSl)) || rosterData[0];
+  if (!person) return;
+
+  const maxDay = getDaysInMonth(monthMeta.year, monthMeta.monthIndex);
+  let dutyDays = 0, leaveDays = 0, offDays = 0;
+  for (let d = 1; d <= maxDay; d++) {
+    const v = (person.days && person.days[String(d)]) ? person.days[String(d)] : "OFF";
+    const k = classifyDuty(v);
+    if (k === "leave") leaveDays++;
+    else if (k === "off") offDays++;
+    else dutyDays++;
+  }
+
+  const todayVal = (person.days && person.days[String(selectedDay)]) ? person.days[String(selectedDay)] : "OFF";
+  document.getElementById("mySelectedName").textContent = `${person.sl}. ${person.name}`;
+  document.getElementById("mySelectedDayDuty").textContent = `Day ${selectedDay}: ${todayVal}`;
+  document.getElementById("myDutyCount").textContent = dutyDays;
+  document.getElementById("myLeaveCount").textContent = leaveDays;
+  document.getElementById("myOffCount").textContent = offDays;
+
+  const cal = document.getElementById("myMonthCalendar");
+  const firstDow = new Date(monthMeta.year, monthMeta.monthIndex, 1).getDay();
+  const dows = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+  let html = dows.map((d, idx) => `<div class="cal-dow${idx === 0 ? " red-dow" : ""}">${d}</div>`).join("");
+  for (let i = 0; i < firstDow; i++) html += `<div class="cal-cell empty"></div>`;
+
+  for (let d = 1; d <= maxDay; d++) {
+    const val = (person.days && person.days[String(d)]) ? person.days[String(d)] : "OFF";
+    const k = classifyDuty(val);
+    const vCls = k === "off" ? "off" : (k === "leave" ? "leave" : "");
+    const selCls = d === selectedDay ? "selected" : "";
+    const redCls = isRedCalendarDay(monthMeta.year, monthMeta.monthIndex, d) ? " red-day" : "";
+    html += `<div class="cal-cell ${selCls}${redCls}" data-d="${d}"><span class="c-d">${d}</span><span class="c-val ${vCls}">${val}</span></div>`;
+  }
+  cal.innerHTML = html;
+  cal.querySelectorAll(".cal-cell[data-d]").forEach(el => {
+    el.addEventListener("click", () => { selectedDay = Number(el.dataset.d); renderAll(); });
+  });
+}
+
+function renderPopupCalendar() {
+  document.getElementById("calModalTitle").textContent = `${monthMeta.label} Calendar`;
+  const grid = document.getElementById("popupMonthGrid");
+  const maxDay = getDaysInMonth(monthMeta.year, monthMeta.monthIndex);
+  const firstDow = new Date(monthMeta.year, monthMeta.monthIndex, 1).getDay();
+  const dows = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+  let html = dows.map((d, idx) => `<div class="cal-dow${idx === 0 ? " red-dow" : ""}">${d}</div>`).join("");
+  for (let i = 0; i < firstDow; i++) html += `<div class="cal-cell empty"></div>`;
+  for (let d = 1; d <= maxDay; d++) {
+    const { postCount } = getDayBreakdown(String(d));
+    const selCls = d === selectedDay ? "selected" : "";
+    const redCls = isRedCalendarDay(monthMeta.year, monthMeta.monthIndex, d) ? " red-day" : "";
+    html += `<div class="cal-cell ${selCls}${redCls}" data-pd="${d}"><span class="c-d">${d}</span><span class="c-val">${postCount} Post</span></div>`;
+  }
+  grid.innerHTML = html;
+  grid.querySelectorAll(".cal-cell[data-pd]").forEach(el => {
+    el.addEventListener("click", () => { selectedDay = Number(el.dataset.pd); document.getElementById("calModal").classList.remove("open"); renderAll(); });
+  });
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.getElementById("tabAll").classList.toggle("hidden", tab !== "all");
+  document.getElementById("tabPost").classList.toggle("hidden", tab !== "post");
+  document.getElementById("tabMy").classList.toggle("hidden", tab !== "my");
+  document.getElementById("commonFilterBar").classList.toggle("hidden", tab === "my");
+  renderAll();
+}
+
+function renderAll() {
+  renderDateStrip();
+  renderStats();
+  if (activeTab === "all") renderAllTab();
+  else if (activeTab === "post") renderPostTab();
+  else renderMyTab();
+}
+
+function populateAdminQuickEdit() {
+  const daySel = document.getElementById("quickEditDay");
+  const maxDay = getDaysInMonth(monthMeta.year, monthMeta.monthIndex);
+  if (daySel) {
+    let opts = "";
+    for (let d = 1; d <= maxDay; d++) {
+      opts += `<option value="${d}">Day ${d}</option>`;
+    }
+    daySel.innerHTML = opts;
+    daySel.value = String(selectedDay);
+  }
+  const sel = document.getElementById("quickEditStaff");
+  sel.innerHTML = rosterData.map(s => `<option value="${s.sl}">${s.sl}. ${s.name}</option>`).join("");
+  syncQuickEditValue();
+}
+
+function getQuickEditDayKey() {
+  const daySel = document.getElementById("quickEditDay");
+  const dVal = daySel ? Number(daySel.value) : selectedDay;
+  return String(dVal || selectedDay);
+}
+
+function syncQuickEditValue() {
+  const dKey = getQuickEditDayKey();
+  const sl = Number(document.getElementById("quickEditStaff").value);
+  const p = rosterData.find(x => x.sl === sl);
+  if (p) document.getElementById("quickEditVal").value = (p.days && p.days[dKey]) ? p.days[dKey] : "OFF";
+}
+
+function openAdminPinGate() {
+  pinBuffer = "";
+  document.getElementById("pinDots").textContent = "••••";
+  document.getElementById("pinGate").classList.remove("hidden");
+  document.getElementById("adminDashboard").classList.add("hidden");
+  document.getElementById("adminModal").classList.add("open");
+}
+
+document.getElementById("cardDuty").addEventListener("click", () => openCategoryPopup("DUTY"));
+document.getElementById("cardLeave").addEventListener("click", () => openCategoryPopup("LEAVE"));
+document.getElementById("cardOff").addEventListener("click", () => openCategoryPopup("OFF"));
+document.getElementById("cardDouble").addEventListener("click", () => openCategoryPopup("DOUBLE"));
+document.getElementById("closeCategoryModal").addEventListener("click", () => document.getElementById("categoryListModal").classList.remove("open"));
+document.getElementById("openCalBtn").addEventListener("click", () => { renderPopupCalendar(); document.getElementById("calModal").classList.add("open"); });
+document.getElementById("closeCalModal").addEventListener("click", () => document.getElementById("calModal").classList.remove("open"));
+document.getElementById("openAdminBtn").addEventListener("click", openAdminPinGate);
+document.getElementById("brandTrigger").addEventListener("dblclick", openAdminPinGate);
+document.getElementById("closeAdminModal").addEventListener("click", () => document.getElementById("adminModal").classList.remove("open"));
+document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+document.getElementById("searchInput").addEventListener("input", () => { if (activeTab === "all") renderAllTab(); else if (activeTab === "post") renderPostTab(); });
+document.getElementById("statusFilter").addEventListener("change", renderAllTab);
+document.getElementById("myStaffSelect").addEventListener("change", (e) => { mySelectedSl = Number(e.target.value); renderMyTab(); });
+
+document.querySelectorAll(".key-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const k = btn.dataset.k;
+    if (k === "C") pinBuffer = "";
+    else if (k === "OK") {
+      if (btoa(pinBuffer) === "NzAxNjEx") {
+        document.getElementById("pinGate").classList.add("hidden");
+        document.getElementById("adminDashboard").classList.remove("hidden");
+        populateAdminQuickEdit();
+      } else { pinBuffer = ""; alert("Wrong PIN"); }
+    } else if (pinBuffer.length < 6) pinBuffer += k;
+    document.getElementById("pinDots").textContent = pinBuffer ? "•".repeat(pinBuffer.length) : "••••";
+  });
+});
+
+document.getElementById("quickEditDay").addEventListener("change", () => {
+  const dVal = Number(document.getElementById("quickEditDay").value);
+  if (dVal >= 1 && dVal <= 31) {
+    selectedDay = dVal;
+    renderAll();
+  }
+  syncQuickEditValue();
+});
+document.getElementById("quickEditStaff").addEventListener("change", syncQuickEditValue);
+document.getElementById("saveQuickEdit").addEventListener("click", () => {
+  const dKey = getQuickEditDayKey();
+  const dVal = Number(dKey);
+  const sl = Number(document.getElementById("quickEditStaff").value);
+  const val = document.getElementById("quickEditVal").value.trim() || "OFF";
+  const p = rosterData.find(x => x.sl === sl);
+  if (p) {
+    if (!p.days) p.days = {};
+    p.days[dKey] = val;
+    if (dVal >= 1 && dVal <= 31) selectedDay = dVal;
+    saveRosterState(true);
+    renderAll();
+    alert(`Saved Day ${dKey} duty for ${p.name}`);
+  }
+});
+
+document.getElementById("rosterFileInput").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const wb = XLSX.read(ev.target.result, { type: "array" });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+      const parsedStaff = [];
+      let headerRowIdx = -1, dayColMap = {};
+      for (let r = 0; r < Math.min(8, rows.length); r++) {
+        const row = rows[r] || [], tempMap = {};
+        row.forEach((cell, cIdx) => { const s = String(cell || "").trim(); if (/^([1-9]|[12][0-9]|3[01])$/.test(s)) tempMap[s] = cIdx; });
+        if (Object.keys(tempMap).length >= 20) { headerRowIdx = r; dayColMap = tempMap; break; }
+      }
+      if (headerRowIdx === -1) { alert("Day columns 1..31 not found"); return; }
+      for (let r = headerRowIdx + 1; r < rows.length; r++) {
+        const row = rows[r] || [];
+        const slVal = Number(row[0]), nameVal = String(row[1] || "").trim();
+        if (!slVal || !nameVal) continue;
+        const upName = nameVal.toUpperCase();
+        if (upName === "NAME" || upName === "SL NO") continue;
+        const days = {};
+        for (let d = 1; d <= 31; d++) {
+          const cIdx = dayColMap[String(d)];
+          days[String(d)] = (cIdx !== undefined) ? (String(row[cIdx] || "").trim() || "OFF") : "OFF";
+        }
+        parsedStaff.push({ sl: slVal, name: nameVal, days });
+      }
+      if (!parsedStaff.length) { alert("No staff rows found"); return; }
+      const picked = document.getElementById("uploadMonthPick").value;
+      if (picked && /^\d{4}-\d{2}$/.test(picked)) {
+        const [yy, mm] = picked.split("-").map(Number);
+        const dt = new Date(yy, mm - 1, 1);
+        monthMeta = { year: yy, monthIndex: mm - 1, label: `${dt.toLocaleString("en-US", { month: "long" })} ${yy}`, short: `${dt.toLocaleString("en-US", { month: "short" }).toUpperCase()} ${yy}` };
+      }
+      rosterData = parsedStaff;
+      selectedDay = computeAutoDay();
+      mySelectedSl = rosterData[0].sl;
+      saveRosterState(true);
+      populateAdminQuickEdit();
+      renderAll();
+      alert(`Uploaded ${rosterData.length} staff for ${monthMeta.label}`);
+    } catch (err) { alert("Error reading file"); }
+  };
+  reader.readAsArrayBuffer(file);
+});
+
+document.getElementById("logoFileInput").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => { try { localStorage.setItem(LOGO_KEY, ev.target.result); applyCustomLogo(ev.target.result); } catch (err) {} };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("resetLogoBtn").addEventListener("click", () => {
+  localStorage.removeItem(LOGO_KEY);
+  document.getElementById("headerLogoBox").innerHTML = document.getElementById("defaultEmblem").outerHTML;
+});
+
+document.getElementById("exportJsonBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({ monthMeta, rosterData }, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `csl-dgr-roster-${monthMeta.year}-${String(monthMeta.monthIndex + 1).padStart(2, "0")}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("resetRosterBtn").addEventListener("click", () => {
+  if (confirm("Reset to December 2026 default roster?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(MONTH_META_KEY);
+    rosterData = JSON.parse(JSON.stringify(DEFAULT_ROSTER));
+    monthMeta = { year: 2026, monthIndex: 11, label: "December 2026", short: "DEC 2026" };
+    selectedDay = computeAutoDay();
+    mySelectedSl = rosterData[0].sl;
+    saveRosterState(true);
+    populateAdminQuickEdit();
+    renderAll();
+  }
+});
+
+loadSavedState();
+selectedDay = computeAutoDay();
+populateAdminQuickEdit();
+renderAll();
+subscribeToCloudRoster();
+
+function getJsPdfConstructor() {
+  if (window.jspdf && window.jspdf.jsPDF) return window.jspdf.jsPDF;
+  if (window.jsPDF) return window.jsPDF;
+  return null;
+}
+
+function exportFullRosterPdf() {
+  const JsPDF = getJsPdfConstructor();
+  if (!JsPDF) { alert("PDF library failed to load. Please check internet connection."); return; }
+  const maxDay = getDaysInMonth(monthMeta.year, monthMeta.monthIndex);
+  const doc = new JsPDF({ orientation: "landscape", unit: "pt", format: "a3" });
+  doc.setFontSize(14);
+  doc.text(`CSL DGR SECURITY - FULL DUTY ROSTER (${monthMeta.label})`, 24, 28);
+  doc.setFontSize(9);
+  doc.text("Prepared by: VIJIMON K", 24, 42);
+
+  const head = [["SL", "NAME"]];
+  for (let d = 1; d <= maxDay; d++) head[0].push(String(d));
+
+  const body = rosterData.map(s => {
+    const row = [String(s.sl), String(s.name)];
+    for (let d = 1; d <= maxDay; d++) {
+      row.push((s.days && s.days[String(d)]) ? String(s.days[String(d)]) : "OFF");
+    }
+    return row;
+  });
+
+  doc.autoTable({
+    head: head,
+    body: body,
+    startY: 52,
+    styles: { fontSize: 6.5, cellPadding: 2, overflow: "linebreak" },
+    headStyles: { fillColor: [11, 33, 73], textColor: [255, 255, 255], fontSize: 7 },
+    columnStyles: { 0: { cellWidth: 24 }, 1: { cellWidth: 115 } }
+  });
+
+  doc.save(`CSL-DGR-Full-Duty-${monthMeta.year}-${String(monthMeta.monthIndex + 1).padStart(2, "0")}.pdf`);
+}
+
+function exportDayDutyPdf() {
+  const JsPDF = getJsPdfConstructor();
+  if (!JsPDF) { alert("PDF library failed to load. Please check internet connection."); return; }
+  const dKey = String(selectedDay);
+  const { postCount, leaveList, offList, doubleList } = getDayBreakdown(dKey);
+  const doc = new JsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
+  doc.setFontSize(13);
+  doc.text(`CSL DGR SECURITY - DAY ${selectedDay} DUTY (${monthMeta.label})`, 28, 34);
+  doc.setFontSize(9.5);
+  doc.text(`Posts: ${postCount} | Leave: ${leaveList.length} | OFF: ${offList.length} | Double: ${doubleList.length}`, 28, 50);
+
+  const body = rosterData.map(s => [
+    String(s.sl),
+    String(s.name),
+    (s.days && s.days[dKey]) ? String(s.days[dKey]) : "OFF"
+  ]);
+
+  doc.autoTable({
+    head: [["SL", "NAME", "DUTY"]],
+    body: body,
+    startY: 62,
+    styles: { fontSize: 8, cellPadding: 2.5 },
+    headStyles: { fillColor: [11, 33, 73], textColor: [255, 255, 255] }
+  });
+
+  doc.save(`CSL-DGR-Day-${selectedDay}-${monthMeta.year}-${String(monthMeta.monthIndex + 1).padStart(2, "0")}.pdf`);
+}
+
+function exportIndividualDutyPdf() {
+  const JsPDF = getJsPdfConstructor();
+  if (!JsPDF) { alert("PDF library failed to load. Please check internet connection."); return; }
+  const person = rosterData.find(s => s.sl === Number(mySelectedSl)) || rosterData[0];
+  if (!person) return;
+  const maxDay = getDaysInMonth(monthMeta.year, monthMeta.monthIndex);
+  const doc = new JsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
+
+  doc.setFontSize(13);
+  doc.text(`CSL DGR SECURITY - INDIVIDUAL DUTY SHEET`, 28, 34);
+  doc.setFontSize(10.5);
+  doc.text(`Staff: ${person.sl}. ${person.name}`, 28, 52);
+  doc.text(`Month: ${monthMeta.label}`, 28, 66);
+
+  let dutyDays = 0, leaveDays = 0, offDays = 0;
+  const body = [];
+  for (let d = 1; d <= maxDay; d++) {
+    const val = (person.days && person.days[String(d)]) ? String(person.days[String(d)]) : "OFF";
+    const k = classifyDuty(val);
+    if (k === "leave") leaveDays++;
+    else if (k === "off") offDays++;
+    else dutyDays++;
+    const dow = getWeekdayName(monthMeta.year, monthMeta.monthIndex, d);
+    body.push([String(d), dow, val]);
+  }
+
+  doc.setFontSize(9.5);
+  doc.text(`Summary -> Duty Days: ${dutyDays} | Leave (L): ${leaveDays} | OFF: ${offDays}`, 28, 82);
+
+  doc.autoTable({
+    head: [["Day", "Weekday", "Duty"]],
+    body: body,
+    startY: 94,
+    styles: { fontSize: 8.5, cellPadding: 3 },
+    headStyles: { fillColor: [11, 33, 73], textColor: [255, 255, 255] }
+  });
+
+  const safeName = person.name.replace(/[^a-zA-Z0-9_-]+/g, "_");
+  doc.save(`Duty-${person.sl}-${safeName}-${monthMeta.year}-${String(monthMeta.monthIndex + 1).padStart(2, "0")}.pdf`);
+}
+
+const exportFullPdfBtn = document.getElementById("exportFullPdfBtn");
+if (exportFullPdfBtn) exportFullPdfBtn.addEventListener("click", exportFullRosterPdf);
+const exportDayPdfBtn = document.getElementById("exportDayPdfBtn");
+if (exportDayPdfBtn) exportDayPdfBtn.addEventListener("click", exportDayDutyPdf);
+const exportMyPdfBtn = document.getElementById("exportMyPdfBtn");
+if (exportMyPdfBtn) exportMyPdfBtn.addEventListener("click", exportIndividualDutyPdf);
+
+
+
+
+
+// === CLEAN MULTI-YEAR MONTH FIX (2026-12, 2027-01..12, 2028-01..12) ===
+(function setupMultiMonthFix() {
+  const MONTH_NAMES = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+  const MONTH_SHORT = [
+    "JAN", "FEB", "MAR", "APR", "MAY", "JUN",
+    "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"
+  ];
+
+  const MONTHS_DEF = [];
+  // Keep December 2026
+  MONTHS_DEF.push({
+    key: "2026-12", year: 2026, monthIndex: 11,
+    label: "December 2026", short: "DEC 2026"
+  });
+  // All 12 months of 2027
+  for (let m = 0; m < 12; m++) {
+    const key = `2027-${String(m + 1).padStart(2, "0")}`;
+    MONTHS_DEF.push({
+      key, year: 2027, monthIndex: m,
+      label: `${MONTH_NAMES[m]} 2027`, short: `${MONTH_SHORT[m]} 2027`
+    });
+  }
+  // All 12 months of 2028
+  for (let m = 0; m < 12; m++) {
+    const key = `2028-${String(m + 1).padStart(2, "0")}`;
+    MONTHS_DEF.push({
+      key, year: 2028, monthIndex: m,
+      label: `${MONTH_NAMES[m]} 2028`, short: `${MONTH_SHORT[m]} 2028`
+    });
+  }
+
+  // Load any saved months from localStorage
+  try {
+    const savedMap = localStorage.getItem(MONTHS_STORAGE_KEY);
+    if (savedMap) {
+      const parsed = JSON.parse(savedMap);
+      if (parsed && typeof parsed === "object") {
+        Object.keys(parsed).forEach(k => {
+          if (parsed[k] && parsed[k].monthMeta && Array.isArray(parsed[k].rosterData)) {
+            monthsStore[k] = parsed[k];
+          }
+        });
+      }
+    }
+  } catch (e) {}
+
+  // Ensure every month in 2026-12, 2027, 2028 exists in monthsStore
+  MONTHS_DEF.forEach(m => {
+    if (!monthsStore[m.key]) {
+      monthsStore[m.key] = {
+        monthMeta: { year: m.year, monthIndex: m.monthIndex, label: m.label, short: m.short },
+        rosterData: m.key === "2026-12"
+          ? JSON.parse(JSON.stringify(DEFAULT_ROSTER))
+          : DEFAULT_ROSTER.map(s => ({ sl: s.sl, name: s.name, days: {} }))
+      };
+    }
+  });
+
+  function populateMonthDropdown() {
+    const sel = document.getElementById("monthSelector");
+    if (!sel) return;
+    // Deduplicate keys and enforce clean order: 2026-12, 2027-01..12, 2028-01..12
+    const orderedKeys = MONTHS_DEF.map(m => m.key);
+    const extraKeys = Object.keys(monthsStore)
+      .filter(k => !orderedKeys.includes(k))
+      .sort();
+    const seen = new Set();
+    const keys = [...orderedKeys, ...extraKeys].filter(k => {
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+    const seenLabels = new Set();
+    const optionsHtml = [];
+    keys.forEach(k => {
+      const def = MONTHS_DEF.find(m => m.key === k);
+      const lbl = (monthsStore[k] && monthsStore[k].monthMeta && monthsStore[k].monthMeta.label)
+        ? monthsStore[k].monthMeta.label
+        : (def ? def.label : k);
+      if (seenLabels.has(lbl)) return;
+      seenLabels.add(lbl);
+      optionsHtml.push(`<option value="${k}">${lbl}</option>`);
+    });
+    sel.innerHTML = optionsHtml.join("");
+    if (monthsStore[currentMonthKey]) {
+      sel.value = currentMonthKey;
+    } else {
+      currentMonthKey = "2026-12";
+      sel.value = currentMonthKey;
+    }
+  }
+
+  function persistMonthsLocal() {
+    try {
+      localStorage.setItem(MONTHS_STORAGE_KEY, JSON.stringify(monthsStore));
+    } catch (e) {}
+  }
+
+  window.switchMonth = function(monthKey) {
+    if (!monthsStore[monthKey]) return;
+    currentMonthKey = monthKey;
+    monthMeta = monthsStore[monthKey].monthMeta;
+    rosterData = monthsStore[monthKey].rosterData;
+    const maxD = new Date(monthMeta.year, monthMeta.monthIndex + 1, 0).getDate();
+    const now = new Date();
+    if (now.getFullYear() === monthMeta.year && now.getMonth() === monthMeta.monthIndex) {
+      selectedDay = Math.min(now.getDate(), maxD);
+    } else {
+      selectedDay = 1;
+    }
+    if (rosterData.length && !rosterData.some(s => s.sl === Number(mySelectedSl))) {
+      mySelectedSl = rosterData[0].sl;
+    }
+    populateMonthDropdown();
+    if (typeof populateAdminQuickEdit === "function") populateAdminQuickEdit();
+    if (typeof renderAll === "function") renderAll();
+  };
+
+  const _origSave = window.saveRosterState;
+  window.saveRosterState = function(pushToCloud = false) {
+    monthsStore[currentMonthKey] = {
+      monthMeta: monthMeta,
+      rosterData: rosterData
+    };
+    persistMonthsLocal();
+    if (currentMonthKey === "2026-12" && typeof _origSave === "function") {
+      _origSave(pushToCloud);
+    }
+    if (pushToCloud && db) {
+      setSyncBadge("Syncing...", false);
+      db.ref(DB_MONTHS_PATH + "/" + currentMonthKey).set({
+        monthMeta: monthMeta,
+        rosterData: rosterData,
+        updatedAt: Date.now()
+      }).then(() => setSyncBadge("Live Cloud", true))
+        .catch(() => setSyncBadge("Local Only", false));
+    }
+  };
+
+  const sel = document.getElementById("monthSelector");
+  if (sel) {
+    sel.onchange = (e) => {
+      window.switchMonth(e.target.value);
+    };
+  }
+
+  if (db) {
+    db.ref(DB_MONTHS_PATH).on("value", (snap) => {
+      const data = snap.val();
+      if (!data || typeof data !== "object") return;
+      Object.keys(data).forEach(k => {
+        const item = data[k];
+        const def = MONTHS_DEF.find(m => m.key === k);
+        if (item && Array.isArray(item.rosterData)) {
+          const meta = (item.monthMeta && item.monthMeta.label && !(k === "2027-01" && /december/i.test(item.monthMeta.label)))
+            ? item.monthMeta
+            : (def ? { year: def.year, monthIndex: def.monthIndex, label: def.label, short: def.short } : item.monthMeta);
+          monthsStore[k] = {
+            monthMeta: meta,
+            rosterData: item.rosterData
+          };
+        }
+      });
+      persistMonthsLocal();
+      populateMonthDropdown();
+      if (monthsStore[currentMonthKey]) {
+        monthMeta = monthsStore[currentMonthKey].monthMeta;
+        rosterData = monthsStore[currentMonthKey].rosterData;
+        if (typeof renderAll === "function") renderAll();
+      }
+    });
+  }
+
+  populateMonthDropdown();
+})();
+
+
+
+// WhatsApp Leave Request & Admin Number wiring
+(function setupWhatsAppLeave() {
+  const waInput = document.getElementById("adminWaNumberInput");
+  const saveWaBtn = document.getElementById("saveWaNumberBtn");
+  if (waInput) {
+    try {
+      const saved = localStorage.getItem(WA_NUMBER_KEY);
+      if (saved) waInput.value = saved;
+    } catch (e) {}
+  }
+  if (saveWaBtn && waInput) {
+    saveWaBtn.addEventListener("click", () => {
+      const clean = waInput.value.replace(/[^0-9]/g, "");
+      if (!clean || clean.length < 10) {
+        alert("ശരിയായ WhatsApp നമ്പർ നൽകുക (ഉദാ: 919876543210)");
+        return;
+      }
+      try { localStorage.setItem(WA_NUMBER_KEY, clean); } catch (e) {}
+      waInput.value = clean;
+      alert("Admin WhatsApp നമ്പർ സേവ് ചെയ്തു: " + clean);
+    });
+  }
+  const sendBtn = document.getElementById("sendWaLeaveBtn");
+  if (sendBtn) {
+    sendBtn.addEventListener("click", () => {
+      const daysEl = document.getElementById("waLeaveDays");
+      const reasonEl = document.getElementById("waLeaveReason");
+      const nameEl = document.getElementById("mySelectedName");
+      const days = daysEl ? daysEl.value.trim() : "";
+      const reason = reasonEl ? reasonEl.value.trim() : "";
+      const staffName = nameEl ? nameEl.textContent.trim() : "";
+      if (!days) {
+        alert("ലീവ് തീയതികൾ നൽകുക");
+        return;
+      }
+      const adminWa = getAdminWhatsApp();
+      if (!adminWa || adminWa === DEFAULT_ADMIN_WA) {
+        alert("ആദ്യം Admin പാനലിൽ (PIN: 701611) Admin WhatsApp നമ്പർ സേവ് ചെയ്യുക.");
+        return;
+      }
+      const msg = `Leave Request (${monthMeta.label})\nStaff: ${staffName}\nDays: ${days}\nReason: ${reason || "N/A"}`;
+      window.open(`https://wa.me/${adminWa}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
