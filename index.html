@@ -635,9 +635,71 @@
   }
   .my-picker-item:last-child { border-bottom: none; }
   .my-picker-item:active, .my-picker-item:hover { background: #eff6ff; color: var(--navy); }
+  .ny-splash-backdrop {
+    position: fixed;
+    inset: 0;
+    background: #050d1c;
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    transition: opacity 0.45s ease;
+  }
+  .ny-splash-backdrop.fade-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ny-splash-backdrop.hidden { display: none !important; }
+  .ny-splash-card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    max-height: 86vh;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    border: 1.5px solid rgba(250,204,21,0.45);
+    animation: nyZoomIn 0.55s ease-out;
+  }
+  .ny-splash-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 86vh;
+    object-fit: contain;
+    background: #050d1c;
+  }
+  .ny-splash-skip {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 310;
+    background: rgba(11,33,73,0.88);
+    color: #facc15;
+    border: 1px solid rgba(250,204,21,0.55);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  @keyframes nyZoomIn {
+    from { transform: scale(0.94); opacity: 0.2; }
+    to { transform: scale(1); opacity: 1; }
+  }
 </style>
 </head>
 <body>
+
+<div class="ny-splash-backdrop" id="ny2027Splash">
+  <button type="button" class="ny-splash-skip" id="nySplashSkipBtn">തുടരുക ✕</button>
+  <div class="ny-splash-card">
+    <img src="./newyear-2027.png" alt="CSL DGR Security Happy New Year 2027">
+  </div>
+</div>
+
 
 
 
@@ -2394,6 +2456,73 @@ if (exportMyPdfBtn) exportMyPdfBtn.addEventListener("click", exportIndividualDut
       dd.classList.add("hidden");
     }
   });
+})();
+</script>
+<script>
+(function setupNewYearSplash() {
+  const splash = document.getElementById("ny2027Splash");
+  const skipBtn = document.getElementById("nySplashSkipBtn");
+  if (!splash) return;
+
+  // Show from 2027-01-01 through 2027-01-05 (and allow preview via ?ny=1)
+  const now = new Date();
+  const forcePreview = /[?&]ny=1(?:&|$)/.test(window.location.search || "");
+  const isNewYearWindow =
+    now.getFullYear() === 2027 &&
+    now.getMonth() === 0 &&
+    now.getDate() >= 1 &&
+    now.getDate() <= 5;
+  if (!isNewYearWindow && !forcePreview) {
+    splash.classList.add("hidden");
+    return;
+  }
+
+  let closed = false;
+  function closeSplash() {
+    if (closed) return;
+    closed = true;
+    splash.classList.add("fade-out");
+    setTimeout(() => splash.classList.add("hidden"), 460);
+  }
+
+  skipBtn?.addEventListener("click", closeSplash);
+  splash.addEventListener("click", (e) => {
+    if (e.target === splash) closeSplash();
+  });
+  setTimeout(closeSplash, 4200);
+})();
+</script>
+<script>
+(function setupNewYearSplash() {
+  const splash = document.getElementById("ny2027Splash");
+  const skipBtn = document.getElementById("nySplashSkipBtn");
+  if (!splash) return;
+
+  const now = new Date();
+  const forcePreview = /[?&]ny=1(?:&|$)/.test(window.location.search || "");
+  const isNewYearWindow =
+    now.getFullYear() === 2027 &&
+    now.getMonth() === 0 &&
+    now.getDate() >= 1 &&
+    now.getDate() <= 5;
+  if (!isNewYearWindow && !forcePreview) {
+    splash.classList.add("hidden");
+    return;
+  }
+
+  let closed = false;
+  function closeSplash() {
+    if (closed) return;
+    closed = true;
+    splash.classList.add("fade-out");
+    setTimeout(() => splash.classList.add("hidden"), 460);
+  }
+
+  skipBtn?.addEventListener("click", closeSplash);
+  splash.addEventListener("click", (e) => {
+    if (e.target === splash) closeSplash();
+  });
+  setTimeout(closeSplash, 4200);
 })();
 </script>
 </body>
